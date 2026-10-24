@@ -12,6 +12,7 @@ import claimRewardTemplates from './fixtures/ClaimRewardTx.json';
 jest.mock('@services/NetworkService', () => ({
     network: {},
     getNativeAsset: jest.fn().mockReturnValue('XAH'),
+    getTransactionFormats: jest.fn().mockReturnValue(undefined),
     getNetworkDefinitions: jest.fn().mockReturnValue({
         transactionFlags: {
             ClaimReward: {

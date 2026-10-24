@@ -105,3 +105,65 @@ describe('JsonForSigning keeps the ledger fields of the models', () => {
         expect(new OfferCreate({ ...base, Sequence: 5 } as any).OfferSequence).toBeUndefined();
     });
 });
+
+describe('JsonForSigning against the node\'s TRANSACTION_FORMATS', () => {
+    // eslint-disable-next-line global-require
+    const NetworkService = require('@services/NetworkService').default;
+    // eslint-disable-next-line global-require
+    const { binary, XrplDefinitions } = require('xrpl-accountlib');
+    // eslint-disable-next-line global-require
+    const { Payment } = require('..');
+
+    const formats = {
+        common: [
+            { name: 'TransactionType', optionality: 0 },
+            { name: 'Account', optionality: 0 },
+            { name: 'Fee', optionality: 0 },
+            { name: 'Sequence', optionality: 0 },
+            { name: 'Delegate', optionality: 1 },
+            { name: 'Sponsor', optionality: 1 },
+        ],
+        Payment: [
+            { name: 'Destination', optionality: 0 },
+            { name: 'Amount', optionality: 0 },
+            { name: 'DomainID', optionality: 1 },
+        ],
+    };
+    const base = { TransactionType: 'Payment', Account, Destination: Other, Amount: '1', Fee: '12', Sequence: 1 };
+
+    beforeEach(() => {
+        jest.spyOn(NetworkService, 'getTransactionFormats').mockReturnValue(formats);
+        jest.spyOn(NetworkService, 'getNetworkDefinitions').mockReturnValue(new XrplDefinitions(binary.DEFAULT_DEFINITIONS));
+    });
+    afterEach(() => jest.restoreAllMocks());
+
+    it('keeps a field the node\'s format allows, even when the model does not declare it', () => {
+        const tx = { ...base, Sponsor: Other };
+        expect(new Payment(tx).JsonForSigning.Sponsor).toEqual(Other);
+        expect(new Payment(tx).unsignableFields()).toEqual([]);
+    });
+
+    it('keeps Delegate, and names it unsignable until signing on behalf of another account is built', () => {
+        const tx = { ...base, Delegate: Other };
+        expect(new Payment(tx).JsonForSigning.Delegate).toEqual(Other);
+        expect(new Payment(tx).unsignableFields()).toEqual(['Delegate']);
+    });
+
+    it('names a ledger field the format does not allow for the type, rather than dropping it', () => {
+        const tx = { ...base, TakerPays: '5' };
+        expect(new Payment(tx).unsignableFields()).toEqual(['TakerPays']);
+    });
+
+    it('still drops a key that is not a ledger field at all', () => {
+        const tx = { ...base, NotALedgerField: 'x' };
+        expect(Object.keys(new Payment(tx).JsonForSigning)).not.toContain('NotALedgerField');
+        expect(new Payment(tx).unsignableFields()).toEqual([]);
+    });
+
+    it('without formats from the node, keeps the model\'s fields as before, and still names Delegate', () => {
+        jest.spyOn(NetworkService, 'getTransactionFormats').mockReturnValue(undefined);
+        const tx = { ...base, Delegate: Other };
+        expect(Object.keys(new Payment(tx).JsonForSigning)).not.toContain('Delegate');
+        expect(new Payment(tx).unsignableFields()).toEqual(['Delegate']);
+    });
+});
