@@ -160,10 +160,10 @@ describe('JsonForSigning against the node\'s TRANSACTION_FORMATS', () => {
         expect(new Payment(tx).unsignableFields()).toEqual([]);
     });
 
-    it('without formats from the node, keeps the model\'s fields as before, and still names Delegate', () => {
+    it('without formats from the node, keeps the model\'s fields and names every ledger field the model does not declare', () => {
         jest.spyOn(NetworkService, 'getTransactionFormats').mockReturnValue(undefined);
-        const tx = { ...base, Delegate: Other };
-        expect(Object.keys(new Payment(tx).JsonForSigning)).not.toContain('Delegate');
-        expect(new Payment(tx).unsignableFields()).toEqual(['Delegate']);
+        const tx = { ...base, Delegate: Other, TakerPays: '5', NotALedgerField: 'x' };
+        expect(Object.keys(new Payment(tx).JsonForSigning)).not.toContain('TakerPays');
+        expect(new Payment(tx).unsignableFields()).toEqual(['Delegate', 'TakerPays']);
     });
 });
