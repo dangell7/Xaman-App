@@ -35,6 +35,10 @@ class NetworkService {
         return undefined;
     }
 
+    public getTransactionFormats(): any {
+        return undefined;
+    }
+
     public getNetwork(): any {
         return this.network;
     }

@@ -333,6 +333,15 @@ class NetworkService extends EventEmitter {
     };
 
     /**
+     * The fields each transaction type may carry, from the node's server_definitions TRANSACTION_FORMATS
+     * (`common` plus one entry per type), or undefined when the node does not serve them
+     */
+    getTransactionFormats = (): Record<string, { name: string; optionality: number }[]> | undefined => {
+        const formats = (this.network && (this.getNetwork().definitions as any)?.TRANSACTION_FORMATS) || undefined;
+        return formats && typeof formats === 'object' ? formats : undefined;
+    };
+
+    /**
      * Get current network definitions
      */
     getNetworkDefinitions = (): XrplDefinitions => {
@@ -699,6 +708,7 @@ class NetworkService extends EventEmitter {
             const optionalValidation = {
                 TRANSACTION_FLAGS: isPlainObject,
                 TRANSACTION_FLAGS_INDICES: isPlainObject,
+                TRANSACTION_FORMATS: isPlainObject,
             } as { [key: string]: (value?: any) => boolean };
 
             const definitions = {};
