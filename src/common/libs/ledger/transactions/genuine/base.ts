@@ -43,18 +43,16 @@ class BaseGenuineTransaction extends BaseTransaction {
 
     /**
      * Fields this transaction carries that Xaman must not sign: Delegate (signing on behalf of another account
-     * is not built), and any ledger field the node's format does not allow for this type. A field is never
+     * is not built), and any ledger field signableKeys() does not allow for this type. A field is never
      * removed silently: the signed transaction is the reviewed one, or signing is refused.
      */
     unsignableFields(): string[] {
         const out: string[] = [];
         if (Object.prototype.hasOwnProperty.call(this._tx, 'Delegate')) out.push('Delegate');
-        if (NetworkService.getTransactionFormats()) {
-            const allowed = this.signableKeys();
-            const definitions = NetworkService.getNetworkDefinitions() as any;
-            for (const key of Object.getOwnPropertyNames(this._tx)) {
-                if (!allowed.includes(key) && definitions?.field?.[key] && !out.includes(key)) out.push(key);
-            }
+        const allowed = this.signableKeys();
+        const definitions = NetworkService.getNetworkDefinitions() as any;
+        for (const key of Object.getOwnPropertyNames(this._tx)) {
+            if (!allowed.includes(key) && definitions?.field?.[key] && !out.includes(key)) out.push(key);
         }
         return out;
     }
