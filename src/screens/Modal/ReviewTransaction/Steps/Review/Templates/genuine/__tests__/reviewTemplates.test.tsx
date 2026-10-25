@@ -8,14 +8,16 @@ import NetworkService from '@services/NetworkService';
 import ResolverService from '@services/ResolverService';
 import DataStorage from '@store/storage';
 
-import { AMMClawback, Batch, FallbackTransaction, LedgerStateFix } from '@common/libs/ledger/transactions';
+import { AMMClawback, Batch, FallbackTransaction, LedgerStateFix, Payment } from '@common/libs/ledger/transactions';
 
 import { AmountText, JsonTree } from '@components/General';
 import { AccountElement, CurrencyElement, FeePicker } from '@components/Modules';
+import { SignForAccount } from '@components/Modules/ReviewTransaction';
 
 import AMMClawbackTemplate from '../AMMClawback';
 import LedgerStateFixTemplate from '../LedgerStateFix';
 import BatchTemplate from '../Batch';
+import GlobalTemplate from '../Global';
 import { FallbackTemplate } from '../../fallback';
 
 jest.mock('@services/NetworkService');
@@ -73,7 +75,7 @@ const batchOf = (inner: Record<string, any>): Batch =>
         RawTransactions: [{ RawTransaction: inner }],
     } as any);
 
-const render = (Template: any, transaction: any): ReactTestRenderer => {
+const render = (Template: any, transaction: any, extra: Record<string, any> = {}): ReactTestRenderer => {
     let tree: ReactTestRenderer;
     act(() => {
         tree = renderer.create(
@@ -84,10 +86,23 @@ const render = (Template: any, transaction: any): ReactTestRenderer => {
                 setLoading={() => {}}
                 setReady={() => {}}
                 forceRender={() => {}}
+                {...extra}
             />,
         );
     });
     return tree!;
+};
+
+const Delegate = 'rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh';
+
+const delegatedPayment = {
+    TransactionType: 'Payment',
+    Account: Holder,
+    Delegate,
+    Destination: Issuer,
+    Amount: '1000000',
+    Fee: '12',
+    Sequence: 7,
 };
 
 const texts = (tree: ReactTestRenderer): string[] =>
@@ -228,6 +243,50 @@ describe('Review templates', () => {
             expect(template.findAllByType(FeePicker)).toHaveLength(0);
             const [json] = template.findAllByType(JsonTree);
             expect(json.props.data).not.toHaveProperty('Fee');
+        });
+    });
+
+    describe('Delegate', () => {
+        it('shows the transaction is sent on behalf of its Account when the Delegate signs', () => {
+            const tree = render(SignForAccount, new Payment(delegatedPayment as any), { source: { address: Delegate } });
+
+            expect(texts(tree)).toContain('On behalf of');
+            expect(texts(tree)).not.toContain('Sign for');
+            expect(tree.root.findAllByType(AccountElement).map((node) => node.props.address)).toEqual([Holder]);
+        });
+
+        it('still shows "Sign for" when an account signs for another without a Delegate', () => {
+            const tree = render(SignForAccount, new Payment({ ...delegatedPayment, Delegate: undefined } as any), {
+                source: { address: Delegate },
+            });
+
+            expect(texts(tree)).toContain('Sign for');
+            expect(texts(tree)).not.toContain('On behalf of');
+        });
+
+        it('shows the Delegate among the transaction details', () => {
+            const tree = render(GlobalTemplate, new Payment(delegatedPayment as any), { innerBatch: true });
+
+            expect(texts(tree)).toContain('Delegate');
+            expect(tree.root.findAllByType(AccountElement).map((node) => node.props.address)).toEqual([Delegate]);
+        });
+
+        it('shows no Delegate row when there is none', () => {
+            const tree = render(GlobalTemplate, new Payment({ ...delegatedPayment, Delegate: undefined } as any), {
+                innerBatch: true,
+            });
+
+            expect(texts(tree)).not.toContain('Delegate');
+        });
+
+        it('shows the Delegate of a Batch inner transaction', () => {
+            const inner = { ...delegatedPayment, Fee: '0', SigningPubKey: '', Flags: 0x40000000 };
+
+            const tree = render(BatchTemplate, batchOf(inner));
+
+            const [global] = tree.root.findAllByType(GlobalTemplate);
+            expect(global.props.transaction.Delegate).toBe(Delegate);
+            expect(global.findAllByType(AccountElement).map((node) => node.props.address)).toEqual([Delegate]);
         });
     });
 });

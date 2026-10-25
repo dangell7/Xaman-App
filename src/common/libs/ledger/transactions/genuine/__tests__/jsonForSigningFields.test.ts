@@ -143,8 +143,14 @@ describe('A ledger field the model does not declare is refused by name, never re
         expect(new Payment({ ...payment, TakerPays: '5' }).unsignableFields()).toEqual(['TakerPays']);
     });
 
-    it('names Delegate, since signing on behalf of another account is not built', () => {
-        expect(new Payment({ ...payment, Delegate: Other }).unsignableFields()).toEqual(['Delegate']);
+    it('keeps Delegate, a common field the review shows, and names nothing', () => {
+        const tx = { ...payment, Delegate: Other };
+        expect(new Payment(tx).unsignableFields()).toEqual([]);
+        expect(new Payment(tx).JsonForSigning).toEqual(tx);
+    });
+
+    it('names a ledger field the model does not declare next to Delegate', () => {
+        expect(new Payment({ ...payment, Delegate: Other, TakerPays: '5' }).unsignableFields()).toEqual(['TakerPays']);
     });
 
     it('names LoanBrokerCoverWithdraw DestinationTag, which its review cannot show', () => {
@@ -181,8 +187,8 @@ describe('A ledger field the model does not declare is refused by name, never re
     });
 
     it('names only the serialized field when it travels with names that are never serialized', () => {
-        const tx = { ...payment, hash: Hash, index: Hash, Delegate: Other };
-        expect(new Payment(tx).unsignableFields()).toEqual(['Delegate']);
+        const tx = { ...payment, hash: Hash, index: Hash, TakerPays: '5' };
+        expect(new Payment(tx).unsignableFields()).toEqual(['TakerPays']);
     });
 
     describe('Batch', () => {
@@ -198,15 +204,12 @@ describe('A ledger field the model does not declare is refused by name, never re
 
         it('names the ledger fields an inner transaction carries that its model does not declare', () => {
             const tx = batch([{ ...inner, Delegate: Other, TakerPays: '5' }]);
-            expect(new Batch(tx as any).unsignableFields()).toEqual([
-                'RawTransactions[0].Delegate',
-                'RawTransactions[0].TakerPays',
-            ]);
+            expect(new Batch(tx as any).unsignableFields()).toEqual(['RawTransactions[0].TakerPays']);
         });
 
         it('names the outer fields first, then each inner field by the index of its transaction', () => {
-            const tx = { ...batch([inner, { ...inner, Sequence: 3, Delegate: Other }]), Delegate: Other };
-            expect(new Batch(tx as any).unsignableFields()).toEqual(['Delegate', 'RawTransactions[1].Delegate']);
+            const tx = { ...batch([inner, { ...inner, Sequence: 3, TakerPays: '5' }]), TakerPays: '5' };
+            expect(new Batch(tx as any).unsignableFields()).toEqual(['TakerPays', 'RawTransactions[1].TakerPays']);
         });
 
         it('names nothing when every inner transaction carries only its model fields', () => {
@@ -237,8 +240,8 @@ describe('A ledger field the model does not declare is refused by name, never re
             });
 
             it('names a ledger field its model does not declare', () => {
-                const tx = batch([{ ...ammClawback, Delegate: Other }]);
-                expect(new Batch(tx as any).unsignableFields()).toEqual(['RawTransactions[0].Delegate']);
+                const tx = batch([{ ...ammClawback, Delegate: Other, Destination: Other }]);
+                expect(new Batch(tx as any).unsignableFields()).toEqual(['RawTransactions[0].Destination']);
             });
         });
     });

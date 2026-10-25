@@ -1,4 +1,4 @@
-import { canAdjustNativeAmount, xrpLeavingDrops, NativeSpendInput } from '../paymentSpend';
+import { canAdjustNativeAmount, nativeSpendFromTransaction, xrpLeavingDrops, NativeSpendInput } from '../paymentSpend';
 
 const native = 'XRP';
 
@@ -49,5 +49,29 @@ describe('payment review native spend', () => {
         expect(canAdjustNativeAmount(plain({ paths: [[{ currency: 'BTC' }]] }))).toBe(false);
         expect(canAdjustNativeAmount(plain({ deliverMin: { currency: 'XRP', value: '1' } }))).toBe(false);
         expect(canAdjustNativeAmount(plain({ account: 'rSelf', destination: 'rSelf' }))).toBe(false);
+    });
+
+    it('counts no XRP leaving the signer of a delegated payment and does not rewrite Amount', () => {
+        // the Account pays Amount, the Delegate that signs pays only the fee
+        const input = plain({ delegate: 'rDelegate' });
+
+        expect(xrpLeavingDrops(input)).toBe(0);
+        expect(canAdjustNativeAmount(input)).toBe(false);
+    });
+
+    it('reads the Delegate of a transaction', () => {
+        const spend = nativeSpendFromTransaction(
+            {
+                TransactionType: 'Payment',
+                Account: 'rSender',
+                Delegate: 'rDelegate',
+                Destination: 'rDest',
+                Amount: { currency: 'XRP', value: '10' },
+            },
+            native,
+        );
+
+        expect(spend.delegate).toBe('rDelegate');
+        expect(xrpLeavingDrops(spend)).toBe(0);
     });
 });
