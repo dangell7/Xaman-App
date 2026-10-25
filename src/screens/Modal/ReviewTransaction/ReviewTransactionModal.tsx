@@ -623,24 +623,22 @@ class ReviewTransactionModal extends Component<Props, State> {
         }
 
         // assign the source account address to transaction Account field
-        // ignore if the payload is multiSign || Import transaction
+        // ignore if the payload is multiSign, an Import transaction or a Delegate transaction
 
         // NOTE: in some specific case the Import transaction can only be signed with regularKey account
         // As the Master account is imported as readonly and transaction can only be signed by regular key
         // we should not override the Account field, we should show the actual account
 
-        // console.log('isinneedofsigners', transaction.isBatchInNeedOfMultipleSigners())
-
-        if (!payload.isMultiSign() && transaction.Type === TransactionTypes.Batch) {
-            // Batch (BatchV1_1): keep the payload Batch Account when other inner accounts sign (their
-            // BatchSigner signatures bind it), else the selected account becomes the Batch Account when it
-            // signs all inner transactions
-            const batchAccount = transaction.batchAccountForSource(account.address, this.payloadBatchAccount);
-            if (typeof batchAccount !== 'undefined') {
-                transaction.Account = batchAccount;
-            }
-        } else if (!payload.isMultiSign() && transaction.Type !== TransactionTypes.Import) {
-            transaction.Account = account.address;
+        // Batch (BatchV1_1): keep the payload Batch Account when other inner accounts sign (their
+        // BatchSigner signatures bind it), else the selected account becomes the Batch Account when it
+        // signs all inner transactions
+        const transactionAccount = transaction.accountForSource(
+            account.address,
+            this.payloadBatchAccount,
+            payload.isMultiSign(),
+        );
+        if (typeof transactionAccount !== 'undefined') {
+            transaction.Account = transactionAccount;
         }
 
         // change state

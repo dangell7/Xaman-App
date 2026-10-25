@@ -263,6 +263,8 @@
     "signInAs": "登入身分",
     "signAs": "簽署身分",
     "signFor": "代理簽署",
+    "onBehalfOf": "On behalf of",
+    "delegate": "Delegate",
     "patheticallyWeak": "極度脆弱",
     "extremelyWeak": "非常脆弱",
     "veryWeak": "很脆弱",

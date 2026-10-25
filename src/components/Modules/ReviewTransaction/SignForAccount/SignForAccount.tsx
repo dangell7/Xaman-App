@@ -46,7 +46,9 @@ class SignerLabel extends Component<Props, State> {
 
         return (
             <View style={styles.container}>
-                <Text style={styles.label}>{Localize.t('global.signFor')}</Text>
+                <Text style={styles.label}>
+                    {Localize.t(typeof transaction.Delegate !== 'undefined' ? 'global.onBehalfOf' : 'global.signFor')}
+                </Text>
                 <AccountElement address={transaction.Account} />
             </View>
         );

@@ -263,6 +263,8 @@
     "signInAs": "Kirjaudu sisään nimellä",
     "signAs": "Kirjaudu nimellä",
     "signFor": "Allekirjoita puolesta",
+    "onBehalfOf": "On behalf of",
+    "delegate": "Delegate",
     "patheticallyWeak": "Todella heikko",
     "extremelyWeak": "Erittäin heikko",
     "veryWeak": "Hyvin heikko",

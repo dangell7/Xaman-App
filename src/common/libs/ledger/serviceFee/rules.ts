@@ -99,7 +99,8 @@ const sameAccount = (left: unknown, right: unknown): boolean => {
  * Anything outside the four audited shapes brings in nothing for the cap.
  */
 export const incomingXrpDrops = (tx: any): BigNumber => {
-    if (!tx) {
+    // a Delegate signs: the trade delivers to the Account, not to the signer
+    if (!tx || tx.Delegate) {
         return new BigNumber(0);
     }
 

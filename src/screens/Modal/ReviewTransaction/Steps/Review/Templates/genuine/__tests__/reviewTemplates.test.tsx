@@ -75,18 +75,22 @@ const batchOf = (inner: Record<string, any>): Batch =>
         RawTransactions: [{ RawTransaction: inner }],
     } as any);
 
-const render = (Template: any, transaction: any, extra: Record<string, any> = {}): ReactTestRenderer => {
+const render = (
+    Template: any,
+    transaction: any,
+    { source, innerBatch }: { source?: { address: string }; innerBatch?: boolean } = {},
+): ReactTestRenderer => {
     let tree: ReactTestRenderer;
     act(() => {
         tree = renderer.create(
             <Template
                 transaction={transaction}
-                source={{ address: transaction.Account }}
+                source={source ?? { address: transaction.Account }}
                 payload={{ isMultiSign: () => false, isPathFinding: () => false }}
                 setLoading={() => {}}
                 setReady={() => {}}
                 forceRender={() => {}}
-                {...extra}
+                innerBatch={innerBatch}
             />,
         );
     });
@@ -248,7 +252,9 @@ describe('Review templates', () => {
 
     describe('Delegate', () => {
         it('shows the transaction is sent on behalf of its Account when the Delegate signs', () => {
-            const tree = render(SignForAccount, new Payment(delegatedPayment as any), { source: { address: Delegate } });
+            const tree = render(SignForAccount, new Payment(delegatedPayment as any), {
+                source: { address: Delegate },
+            });
 
             expect(texts(tree)).toContain('On behalf of');
             expect(texts(tree)).not.toContain('Sign for');
@@ -280,7 +286,14 @@ describe('Review templates', () => {
         });
 
         it('shows the Delegate of a Batch inner transaction', () => {
-            const inner = { ...ammClawback, Delegate, Fee: '0', Sequence: 6, SigningPubKey: '', Flags: 0x40000000 };
+            const inner = {
+                ...ammClawback,
+                Delegate,
+                Fee: '0',
+                Sequence: 6,
+                SigningPubKey: '',
+                Flags: 0x40000000,
+            };
 
             const tree = render(BatchTemplate, batchOf(inner));
 

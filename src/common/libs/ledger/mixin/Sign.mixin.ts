@@ -131,6 +131,10 @@ export function SignMixin<TBase extends Constructor>(Base: TBase) {
                 // @ts-expect-error
                 typeof this.PublicKey === 'undefined'
             ) {
+                // the Delegate key would control the claims on the Account funds
+                if (typeof this.Delegate !== 'undefined') {
+                    throw new Error('A PaymentChannelCreate signed by a Delegate must set PublicKey.');
+                }
                 // @ts-expect-error
                 this.PublicKey = account.publicKey;
             }
@@ -239,6 +243,35 @@ export function SignMixin<TBase extends Constructor>(Base: TBase) {
                             new Error(`Xaman cannot sign this transaction yet: it carries ${unsignable.join(', ')}.`),
                         );
                         return;
+                    }
+
+                    // PermissionDelegationV1_1: sent from Account, signed by the Delegate (xrpld checkSign)
+                    if (typeof this.Delegate !== 'undefined') {
+                        if (this.TransactionType === TransactionTypes.Batch) {
+                            reject(new Error('A Batch cannot be signed by a Delegate.'));
+                            return;
+                        }
+
+                        if (typeof this.Account === 'undefined') {
+                            reject(new Error('A transaction with a Delegate must set the Account it is sent from.'));
+                            return;
+                        }
+
+                        if (this.Delegate === this.Account) {
+                            reject(new Error('The Delegate of a transaction cannot be its Account.'));
+                            return;
+                        }
+
+                        // a multi-sign payload is signed by the Delegate signer list
+                        if (!multiSign && account.address !== this.Delegate) {
+                            reject(
+                                new Error(
+                                    `This transaction can only be signed by its Delegate (${this.Delegate}), ` +
+                                        `on behalf of ${this.Account}.`,
+                                ),
+                            );
+                            return;
+                        }
                     }
 
                     // Batch with inner accounts that are not the signer (BatchV1_1): every BatchSigner
@@ -364,6 +397,44 @@ export function SignMixin<TBase extends Constructor>(Base: TBase) {
                 }
             });
         };
+
+        /**
+         * The accounts that may sign: the Delegate of a delegated transaction, else the payload forced signers
+         * @param {string[]} payloadSigners the payload forced signers
+         * @param {boolean} multiSign a multi-sign payload is signed by the Delegate signer list, not the Delegate
+         * @returns {string[]} the accounts that may sign, empty for any account
+         */
+        requiredSigners(payloadSigners: string[], multiSign: boolean): string[] {
+            if (
+                !multiSign &&
+                typeof this.Delegate === 'string' &&
+                (payloadSigners.length === 0 || payloadSigners.includes(this.Delegate))
+            ) {
+                return [this.Delegate];
+            }
+
+            return payloadSigners;
+        }
+
+        /**
+         * The Account to set when an account is selected to sign
+         * @param {string} source the selected account address
+         * @param {string} payloadAccount the Batch Account from the payload
+         * @param {boolean} multiSign the payload is a multi-sign payload
+         * @returns {string | undefined} the Account, or undefined to leave it as it is
+         */
+        accountForSource(source: string, payloadAccount?: string, multiSign = false): string | undefined {
+            // a multi-sign signer, an Import regular key and a Delegate all sign for the payload Account
+            if (multiSign || this.TransactionType === TransactionTypes.Import || typeof this.Delegate !== 'undefined') {
+                return undefined;
+            }
+
+            if (this.TransactionType === TransactionTypes.Batch) {
+                return this.batchAccountForSource(source, payloadAccount);
+            }
+
+            return source;
+        }
 
         /**
          * Batch: the (unique) accounts that sign the inner transactions, as rippled requires them:

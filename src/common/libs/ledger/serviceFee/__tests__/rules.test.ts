@@ -116,12 +116,10 @@ describe('service fee submit rules', () => {
     });
 
     it('counts no XRP for the Delegate that signs: the trade delivers to the Account', () => {
-        const self = { Account: ACCOUNT, Destination: ACCOUNT, TransactionType: 'Payment', Delegate: 'rDelegate' };
+        const delegated = { Account: ACCOUNT, Delegate: 'rDelegate' };
+        const self = { ...delegated, Destination: ACCOUNT, TransactionType: 'Payment' };
         expect(incomingXrpDrops({ ...self, Amount: '2500000', Flags: 0 }).toNumber()).toBe(0);
-        expect(
-            incomingXrpDrops({ Account: ACCOUNT, Delegate: 'rDelegate', TransactionType: 'OfferCreate', TakerPays: '5' })
-                .toNumber(),
-        ).toBe(0);
+        expect(incomingXrpDrops({ ...delegated, TransactionType: 'OfferCreate', TakerPays: '5' }).toNumber()).toBe(0);
     });
 
     it('places a Batch fee one past the highest inner sequence of the outer account', () => {

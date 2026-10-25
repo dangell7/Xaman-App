@@ -60,6 +60,8 @@ export interface SignMixinType {
     isBatchInNeedOfMultipleSigners(): boolean;
     innerBatchSigners(splice?: boolean): string[];
     isBatchCoSigner(account: string): boolean;
+    requiredSigners(payloadSigners: string[], multiSign: boolean): string[];
+    accountForSource(source: string, payloadAccount?: string, multiSign?: boolean): string | undefined;
     batchAccountForSource(source: string, payloadAccount?: string): string | undefined;
     setServiceFee(serviceFee: number): void;
     setServiceFeeTx(serviceFeeTx: SignedObjectType): void;

@@ -12,6 +12,8 @@ export type NativeSpendInput = {
     partialPayment?: boolean;
     account?: string;
     destination?: string;
+    // the Delegate signs and pays the fee, the Account pays Amount
+    delegate?: string;
 };
 
 const dropsFromNativeValue = (value?: string): number => {
@@ -23,7 +25,11 @@ const dropsFromNativeValue = (value?: string): number => {
 };
 
 export const xrpLeavingDrops = (input: NativeSpendInput): number => {
-    const { nativeAsset, amount, sendMax } = input;
+    const { nativeAsset, amount, sendMax, delegate } = input;
+
+    if (delegate) {
+        return 0;
+    }
 
     if (sendMax?.currency === nativeAsset) {
         return dropsFromNativeValue(sendMax.value);
@@ -41,7 +47,7 @@ export const xrpLeavingDrops = (input: NativeSpendInput): number => {
  * A swap, a path, a partial payment, or a payment to yourself must keep Amount.
  */
 export const canAdjustNativeAmount = (input: NativeSpendInput): boolean => {
-    if (input.transactionType !== 'Payment') {
+    if (input.transactionType !== 'Payment' || input.delegate) {
         return false;
     }
     if (input.amount?.currency !== input.nativeAsset) {
@@ -81,5 +87,6 @@ export const nativeSpendFromTransaction = (transaction: any, nativeAsset: string
         partialPayment: Boolean(transaction?.Flags?.tfPartialPayment),
         account,
         destination,
+        delegate: typeof transaction?.Delegate === 'string' ? transaction.Delegate : undefined,
     };
 };

@@ -16,7 +16,8 @@ export const buildServiceFeePayment = (
 ): { feeTrx: Record<string, any>; sequence: number | undefined } => {
     const json = transaction.JsonForSigning;
     const serviceFeeTxFee = String(Math.min(Number(json.Fee) || 100, 100));
-    const sequence = serviceFeeSequence(json);
+    // a Delegate signs and pays: its sequence is read, the delegated transaction uses the Account sequence
+    const sequence = typeof json.Delegate === 'undefined' ? serviceFeeSequence(json) : undefined;
 
     let sequenceType = 'B';
     let sequenceInfo = '';
@@ -33,7 +34,7 @@ export const buildServiceFeePayment = (
 
     const feeTrx: Record<string, any> = {
         TransactionType: 'Payment',
-        Account: json.Account,
+        Account: json.Delegate ?? json.Account,
         InvoiceID:
             signedObject?.id || `${'0'.repeat(64)}EE000${networkId}AA${sequenceType}000${sequenceInfo}`.slice(-64),
         Memos: [
@@ -71,7 +72,7 @@ const getServiceFeeTx = async (
         const Sequence =
             typeof built.sequence === 'number'
                 ? built.sequence
-                : await LedgerService.getAccountSequence(transaction.JsonForSigning.Account);
+                : await LedgerService.getAccountSequence(built.feeTrx.Account);
         // A ticket on the main transaction does not consume a sequence, so read the account sequence.
 
         const feeTrx: Record<string, any> = {

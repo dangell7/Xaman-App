@@ -41,6 +41,8 @@ export abstract class BaseTransaction {
         HookParameters: { type: STArray, codec: HookParameters },
         AccountTxnID: { type: Hash256 },
         PreviousTxnID: { type: Hash256 },
+        // PermissionDelegationV1_1: the account that signs on behalf of Account
+        Delegate: { type: AccountID },
     };
 
     protected constructor(tx?: TransactionJson, meta?: TransactionMetadata, txFilter?: Function) {
@@ -81,6 +83,7 @@ export abstract class BaseTransaction {
     declare HookParameters?: FieldReturnType<typeof STArray, typeof HookParameters>;
     declare AccountTxnID?: FieldReturnType<typeof Hash256>;
     declare PreviousTxnID?: FieldReturnType<typeof Hash256>;
+    declare Delegate?: FieldReturnType<typeof AccountID>;
 
     get JsonForSigning(): TransactionJson {
         throw new Error('Method JsonForSigning not implemented.');

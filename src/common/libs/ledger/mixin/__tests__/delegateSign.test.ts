@@ -163,7 +163,9 @@ describe('Signing a transaction that carries Delegate (PermissionDelegationV1_1)
 
             tx.sign({ address: D } as any);
             // let sign() reach the vault overlay
-            await new Promise((resolve) => setImmediate(resolve));
+            await new Promise((resolve) => {
+                setImmediate(resolve);
+            });
 
             expect(overlay).toHaveBeenCalledTimes(1);
             const { account, transaction, multiSign } = overlay.mock.calls[0][1];

@@ -182,6 +182,23 @@ class GlobalTemplate extends Component<Props, State> {
         );
     };
 
+    renderDelegate = () => {
+        const { transaction } = this.props;
+
+        if (isUndefined(transaction.Delegate)) {
+            return null;
+        }
+
+        return (
+            <>
+                <Text style={styles.label}>{Localize.t('global.delegate')}</Text>
+                <View style={styles.signersContainer}>
+                    <AccountElement address={transaction.Delegate} />
+                </View>
+            </>
+        );
+    };
+
     renderSequence = () => {
         const { transaction } = this.props;
 
@@ -458,6 +475,7 @@ class GlobalTemplate extends Component<Props, State> {
                 {this.renderOperationLimit()}
                 {this.renderTicketSequence()}
                 {this.renderSequence()}
+                {this.renderDelegate()}
                 {!innerBatch && this.renderSigners()}
                 {this.renderMemos()}
                 {this.renderFlags()}

@@ -201,8 +201,10 @@ class PreflightStep extends Component<Props, State> {
                 let preferredAccount: AccountModel | undefined;
                 let source: AccountModel | undefined;
 
-                // check for enforced signer accounts
-                const forcedSigners = payload.getSigners();
+                // check for enforced signer accounts: the payload signers, or the Delegate of a Delegate transaction
+                const forcedSigners = transaction
+                    ? transaction.requiredSigners(payload.getSigners(), payload.isMultiSign())
+                    : payload.getSigners();
                 // console.log(forcedSigners)
 
                 if (Array.isArray(forcedSigners) && forcedSigners.length > 0) {
