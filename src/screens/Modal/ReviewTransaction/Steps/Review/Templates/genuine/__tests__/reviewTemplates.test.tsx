@@ -280,7 +280,7 @@ describe('Review templates', () => {
         });
 
         it('shows the Delegate of a Batch inner transaction', () => {
-            const inner = { ...delegatedPayment, Fee: '0', SigningPubKey: '', Flags: 0x40000000 };
+            const inner = { ...ammClawback, Delegate, Fee: '0', Sequence: 6, SigningPubKey: '', Flags: 0x40000000 };
 
             const tree = render(BatchTemplate, batchOf(inner));
 
