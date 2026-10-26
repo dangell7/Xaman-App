@@ -550,7 +550,8 @@ export function SignMixin<TBase extends Constructor>(Base: TBase) {
             const json = this.JsonForSigning;
             const account = json?.Account;
             const meta = this._meta as any;
-            const feeDrops = String((this._tx as any)?.Fee || json?.Fee || '0');
+            // the Delegate pays the network fee, so it is not part of the Account's balance change
+            const feeDrops = json?.Delegate ? '0' : String((this._tx as any)?.Fee || json?.Fee || '0');
             const condition = this.ServiceFeeSubmitCondition;
 
             if (this.TransactionType === TransactionTypes.Batch && isBatchSubmitCondition(condition)) {
