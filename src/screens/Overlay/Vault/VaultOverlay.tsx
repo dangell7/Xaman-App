@@ -332,6 +332,11 @@ class VaultOverlay extends Component<Props, State> {
                 return;
             }
 
+            // Turning key rotation on stores the entropy with this same key before the master signs
+            if (typeof this.props.onEncryptionKey === 'function') {
+                await this.props.onEncryptionKey(encryptionKey);
+            }
+
             // Key rotation (issue #293): the master is disabled and every transaction is a Batch
             // signed by a one-time key derived from the account's stored entropy
             if (preferredSigner.address === account.address && account.flags?.disableMasterKey) {

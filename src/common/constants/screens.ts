@@ -28,6 +28,7 @@ const screens = {
             ChangeTangemSecurityEnforce: 'app.Account.ChangeTangemSecurityEnforce',
             BackupTangemCard: 'app.Account.BackupTangemCard',
             IdentifyTangemCard: 'app.Account.IdentifyTangemCard',
+            KeyRotation: 'app.Account.KeyRotation',
         },
         Migration: {
             CipherMigration: 'app.Account.Migration.CipherMigration',

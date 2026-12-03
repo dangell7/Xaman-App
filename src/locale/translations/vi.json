@@ -1856,109 +1856,6 @@
     "existingButtonSupport": "Liên hệ hỗ trợ",
     "existingButtonContinue": "Tiếp tục"
   },
-  "moment": {
-    "calendar": {
-      "sameDay": "[Hôm nay lúc] LT",
-      "nextDay": "[Ngày mai lúc] LT",
-      "nextWeek": "dddd [tuần tới lúc] LT",
-      "lastDay": "[Hôm qua lúc] LT",
-      "lastWeek": "dddd [tuần trước lúc] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD/MM/YYYY",
-      "LL": "D MMMM [năm] YYYY",
-      "LLL": "D MMMM [năm] YYYY HH:mm",
-      "LLLL": "dddd, D MMMM [năm] YYYY HH:mm",
-      "l": "DD/M/YYYY",
-      "ll": "D MMM YYYY",
-      "lll": "D MMM YYYY HH:mm",
-      "llll": "ddd, D MMM YYYY HH:mm"
-    },
-    "invalidDate": "Ngày không hợp lệ",
-    "relativeTime": {
-      "future": "%s tới",
-      "past": "%s trước",
-      "s": "vài giây",
-      "ss": "%d giây",
-      "m": "một phút",
-      "mm": "%d phút",
-      "h": "một giờ",
-      "hh": "%d giờ",
-      "d": "một ngày",
-      "dd": "%d ngày",
-      "w": "một tuần",
-      "ww": "%d tuần",
-      "M": "một tháng",
-      "MM": "%d tháng",
-      "y": "một năm",
-      "yy": "%d năm"
-    },
-    "months": [
-      "tháng 1",
-      "tháng 2",
-      "tháng 3",
-      "tháng 4",
-      "tháng 5",
-      "tháng 6",
-      "tháng 7",
-      "tháng 8",
-      "tháng 9",
-      "tháng 10",
-      "tháng 11",
-      "tháng 12"
-    ],
-    "monthsShort": [
-      "Thg 01",
-      "Thg 02",
-      "Thg 03",
-      "Thg 04",
-      "Thg 05",
-      "Thg 06",
-      "Thg 07",
-      "Thg 08",
-      "Thg 09",
-      "Thg 10",
-      "Thg 11",
-      "Thg 12"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "chủ nhật",
-      "thứ hai",
-      "thứ ba",
-      "thứ tư",
-      "thứ năm",
-      "thứ sáu",
-      "thứ bảy"
-    ],
-    "weekdaysMin": [
-      "CN",
-      "T2",
-      "T3",
-      "T4",
-      "T5",
-      "T6",
-      "T7"
-    ],
-    "weekdaysShort": [
-      "CN",
-      "T2",
-      "T3",
-      "T4",
-      "T5",
-      "T6",
-      "T7"
-    ],
-    "monthsParseExact": true,
-    "weekdaysParseExact": true,
-    "abbr": "vi"
-  },
   "delegation": {
     "authorisations": "Ủy quyền",
     "owner": "Quyền cấp tài khoản",
@@ -2142,5 +2039,129 @@
     "qrCodeScanned": "Đã quét mã QR",
     "addressStartsEnds": "Địa chỉ bắt đầu bằng %{start}, kết thúc bằng %{end}",
     "spellOutAddress": "Đánh vần toàn bộ địa chỉ"
+  },
+  "keyRotation": {
+    "title": "Key rotation",
+    "on": "On",
+    "off": "Off",
+    "explain": "With key rotation on, every transaction you sign is sent as a Batch that also moves your account to a new one-time key. Each key signs once and is replaced in the same transaction, so the key that signs is never left on the ledger as your signing key. The keys come from your secret numbers: there is nothing new to back up. Turning it on disables the master key of this account and costs two transaction fees. Each later transaction costs four times the normal fee.",
+    "otherWallets": "While key rotation is on, other wallets that import the same secret numbers cannot sign for this account.",
+    "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
+    "enable": "Turn on key rotation",
+    "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
+    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "errors": {
+      "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
+      "secret-mismatch": "These secret numbers belong to another account.",
+      "batch-not-enabled": "This network does not have Batch transactions (BatchV1_1) enabled.",
+      "regular-key-exists": "This account already has a regular key. Remove it first.",
+      "signer-list-exists": "This account has a signer list. Key rotation does not support it yet.",
+      "master-disabled": "The master key of this account is already disabled.",
+      "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
+      "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
+    }
+  },
+  "moment": {
+    "calendar": {
+      "sameDay": "[Hôm nay lúc] LT",
+      "nextDay": "[Ngày mai lúc] LT",
+      "nextWeek": "dddd [tuần tới lúc] LT",
+      "lastDay": "[Hôm qua lúc] LT",
+      "lastWeek": "dddd [tuần trước lúc] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD/MM/YYYY",
+      "LL": "D MMMM [năm] YYYY",
+      "LLL": "D MMMM [năm] YYYY HH:mm",
+      "LLLL": "dddd, D MMMM [năm] YYYY HH:mm",
+      "l": "DD/M/YYYY",
+      "ll": "D MMM YYYY",
+      "lll": "D MMM YYYY HH:mm",
+      "llll": "ddd, D MMM YYYY HH:mm"
+    },
+    "invalidDate": "Ngày không hợp lệ",
+    "relativeTime": {
+      "future": "%s tới",
+      "past": "%s trước",
+      "s": "vài giây",
+      "ss": "%d giây",
+      "m": "một phút",
+      "mm": "%d phút",
+      "h": "một giờ",
+      "hh": "%d giờ",
+      "d": "một ngày",
+      "dd": "%d ngày",
+      "w": "một tuần",
+      "ww": "%d tuần",
+      "M": "một tháng",
+      "MM": "%d tháng",
+      "y": "một năm",
+      "yy": "%d năm"
+    },
+    "months": [
+      "tháng 1",
+      "tháng 2",
+      "tháng 3",
+      "tháng 4",
+      "tháng 5",
+      "tháng 6",
+      "tháng 7",
+      "tháng 8",
+      "tháng 9",
+      "tháng 10",
+      "tháng 11",
+      "tháng 12"
+    ],
+    "monthsShort": [
+      "Thg 01",
+      "Thg 02",
+      "Thg 03",
+      "Thg 04",
+      "Thg 05",
+      "Thg 06",
+      "Thg 07",
+      "Thg 08",
+      "Thg 09",
+      "Thg 10",
+      "Thg 11",
+      "Thg 12"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "chủ nhật",
+      "thứ hai",
+      "thứ ba",
+      "thứ tư",
+      "thứ năm",
+      "thứ sáu",
+      "thứ bảy"
+    ],
+    "weekdaysMin": [
+      "CN",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "weekdaysShort": [
+      "CN",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "monthsParseExact": true,
+    "weekdaysParseExact": true,
+    "abbr": "vi"
   }
 }

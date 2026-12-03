@@ -1856,106 +1856,6 @@
     "existingButtonSupport": "Kontakt support",
     "existingButtonContinue": "Fortsett"
   },
-  "moment": {
-    "calendar": {
-      "sameDay": "[I dag klokka] LT",
-      "nextDay": "[I morgon klokka] LT",
-      "nextWeek": "dddd [klokka] LT",
-      "lastDay": "[I går klokka] LT",
-      "lastWeek": "[Føregåande] dddd [klokka] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD.MM.YYYY",
-      "LL": "D. MMMM YYYY",
-      "LLL": "D. MMMM YYYY [kl.] H:mm",
-      "LLLL": "dddd D. MMMM YYYY [kl.] HH:mm"
-    },
-    "invalidDate": "Invalid date",
-    "ordinal": "%d.",
-    "relativeTime": {
-      "future": "om %s",
-      "past": "%s sidan",
-      "s": "nokre sekund",
-      "ss": "%d sekund",
-      "m": "eit minutt",
-      "mm": "%d minutt",
-      "h": "ein time",
-      "hh": "%d timar",
-      "d": "ein dag",
-      "dd": "%d dagar",
-      "w": "ei veke",
-      "ww": "%d veker",
-      "M": "ein månad",
-      "MM": "%d månader",
-      "y": "eit år",
-      "yy": "%d år"
-    },
-    "months": [
-      "januar",
-      "februar",
-      "mars",
-      "april",
-      "mai",
-      "juni",
-      "juli",
-      "august",
-      "september",
-      "oktober",
-      "november",
-      "desember"
-    ],
-    "monthsShort": [
-      "jan.",
-      "feb.",
-      "mars",
-      "apr.",
-      "mai",
-      "juni",
-      "juli",
-      "aug.",
-      "sep.",
-      "okt.",
-      "nov.",
-      "des."
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "sundag",
-      "måndag",
-      "tysdag",
-      "onsdag",
-      "torsdag",
-      "fredag",
-      "laurdag"
-    ],
-    "weekdaysMin": [
-      "su",
-      "må",
-      "ty",
-      "on",
-      "to",
-      "fr",
-      "la"
-    ],
-    "weekdaysShort": [
-      "su.",
-      "må.",
-      "ty.",
-      "on.",
-      "to.",
-      "fr.",
-      "lau."
-    ],
-    "monthsParseExact": true,
-    "weekdaysParseExact": true,
-    "abbr": "nn"
-  },
   "delegation": {
     "authorisations": "Autorisasjoner",
     "owner": "Konto som gir tillatelser",
@@ -2139,5 +2039,126 @@
     "qrCodeScanned": "QR-kode skannet",
     "addressStartsEnds": "Adresse som starter med %{start} og slutter med %{end}",
     "spellOutAddress": "Stav hele adressen"
+  },
+  "keyRotation": {
+    "title": "Key rotation",
+    "on": "On",
+    "off": "Off",
+    "explain": "With key rotation on, every transaction you sign is sent as a Batch that also moves your account to a new one-time key. Each key signs once and is replaced in the same transaction, so the key that signs is never left on the ledger as your signing key. The keys come from your secret numbers: there is nothing new to back up. Turning it on disables the master key of this account and costs two transaction fees. Each later transaction costs four times the normal fee.",
+    "otherWallets": "While key rotation is on, other wallets that import the same secret numbers cannot sign for this account.",
+    "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
+    "enable": "Turn on key rotation",
+    "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
+    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "errors": {
+      "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
+      "secret-mismatch": "These secret numbers belong to another account.",
+      "batch-not-enabled": "This network does not have Batch transactions (BatchV1_1) enabled.",
+      "regular-key-exists": "This account already has a regular key. Remove it first.",
+      "signer-list-exists": "This account has a signer list. Key rotation does not support it yet.",
+      "master-disabled": "The master key of this account is already disabled.",
+      "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
+      "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
+    }
+  },
+  "moment": {
+    "calendar": {
+      "sameDay": "[I dag klokka] LT",
+      "nextDay": "[I morgon klokka] LT",
+      "nextWeek": "dddd [klokka] LT",
+      "lastDay": "[I går klokka] LT",
+      "lastWeek": "[Føregåande] dddd [klokka] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD.MM.YYYY",
+      "LL": "D. MMMM YYYY",
+      "LLL": "D. MMMM YYYY [kl.] H:mm",
+      "LLLL": "dddd D. MMMM YYYY [kl.] HH:mm"
+    },
+    "invalidDate": "Invalid date",
+    "ordinal": "%d.",
+    "relativeTime": {
+      "future": "om %s",
+      "past": "%s sidan",
+      "s": "nokre sekund",
+      "ss": "%d sekund",
+      "m": "eit minutt",
+      "mm": "%d minutt",
+      "h": "ein time",
+      "hh": "%d timar",
+      "d": "ein dag",
+      "dd": "%d dagar",
+      "w": "ei veke",
+      "ww": "%d veker",
+      "M": "ein månad",
+      "MM": "%d månader",
+      "y": "eit år",
+      "yy": "%d år"
+    },
+    "months": [
+      "januar",
+      "februar",
+      "mars",
+      "april",
+      "mai",
+      "juni",
+      "juli",
+      "august",
+      "september",
+      "oktober",
+      "november",
+      "desember"
+    ],
+    "monthsShort": [
+      "jan.",
+      "feb.",
+      "mars",
+      "apr.",
+      "mai",
+      "juni",
+      "juli",
+      "aug.",
+      "sep.",
+      "okt.",
+      "nov.",
+      "des."
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "sundag",
+      "måndag",
+      "tysdag",
+      "onsdag",
+      "torsdag",
+      "fredag",
+      "laurdag"
+    ],
+    "weekdaysMin": [
+      "su",
+      "må",
+      "ty",
+      "on",
+      "to",
+      "fr",
+      "la"
+    ],
+    "weekdaysShort": [
+      "su.",
+      "må.",
+      "ty.",
+      "on.",
+      "to.",
+      "fr.",
+      "lau."
+    ],
+    "monthsParseExact": true,
+    "weekdaysParseExact": true,
+    "abbr": "nn"
   }
 }

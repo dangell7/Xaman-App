@@ -196,7 +196,11 @@ export function SignMixin<TBase extends Constructor>(Base: TBase) {
          * @param multiSign
          * @returns {Promise<string>} signed tx blob
          */
-        sign = (account: AccountModel, multiSign = false): Promise<string> => {
+        sign = (
+            account: AccountModel,
+            multiSign = false,
+            options?: { onEncryptionKey?: (encryptionKey: string) => Promise<void> },
+        ): Promise<string> => {
             // console.log('Sign.mixin.ts SIGN')
             // eslint-disable-next-line no-async-promise-executor
             return new Promise(async (resolve, reject) => {
@@ -310,6 +314,7 @@ export function SignMixin<TBase extends Constructor>(Base: TBase) {
                     Navigator.showOverlay<VaultOverlayProps>(AppScreens.Overlay.Vault, {
                         account,
                         multiSign,
+                        onEncryptionKey: options?.onEncryptionKey,
                         transaction: this as unknown as SignableTransaction,
                         onSign: (signedObject: SignedObjectType, signedServiceFeeObject?: SignedObjectType) => {
                             const { id, signedTransaction, signerPubKey, signMethod, signers } = signedObject;

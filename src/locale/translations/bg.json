@@ -1856,102 +1856,6 @@
     "existingButtonSupport": "Свържете се с поддръжката",
     "existingButtonContinue": "Продължи"
   },
-  "moment": {
-    "calendar": {
-      "sameDay": "[Днес в] LT",
-      "nextDay": "[Утре в] LT",
-      "nextWeek": "dddd [в] LT",
-      "lastDay": "[Вчера в] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "H:mm:ss",
-      "LT": "H:mm",
-      "L": "D.MM.YYYY",
-      "LL": "D MMMM YYYY",
-      "LLL": "D MMMM YYYY H:mm",
-      "LLLL": "dddd, D MMMM YYYY H:mm"
-    },
-    "invalidDate": "Invalid date",
-    "relativeTime": {
-      "future": "след %s",
-      "past": "преди %s",
-      "s": "няколко секунди",
-      "ss": "%d секунди",
-      "m": "минута",
-      "mm": "%d минути",
-      "h": "час",
-      "hh": "%d часа",
-      "d": "ден",
-      "dd": "%d дена",
-      "w": "седмица",
-      "ww": "%d седмици",
-      "M": "месец",
-      "MM": "%d месеца",
-      "y": "година",
-      "yy": "%d години"
-    },
-    "months": [
-      "януари",
-      "февруари",
-      "март",
-      "април",
-      "май",
-      "юни",
-      "юли",
-      "август",
-      "септември",
-      "октомври",
-      "ноември",
-      "декември"
-    ],
-    "monthsShort": [
-      "яну",
-      "фев",
-      "мар",
-      "апр",
-      "май",
-      "юни",
-      "юли",
-      "авг",
-      "сеп",
-      "окт",
-      "ное",
-      "дек"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 7
-    },
-    "weekdays": [
-      "неделя",
-      "понеделник",
-      "вторник",
-      "сряда",
-      "четвъртък",
-      "петък",
-      "събота"
-    ],
-    "weekdaysMin": [
-      "нд",
-      "пн",
-      "вт",
-      "ср",
-      "чт",
-      "пт",
-      "сб"
-    ],
-    "weekdaysShort": [
-      "нед",
-      "пон",
-      "вто",
-      "сря",
-      "чет",
-      "пет",
-      "съб"
-    ],
-    "abbr": "bg"
-  },
   "delegation": {
     "authorisations": "Разрешения",
     "owner": "Предоставяне на разрешения за акаунт",
@@ -2135,5 +2039,122 @@
     "qrCodeScanned": "QR кодът е сканиран",
     "addressStartsEnds": "Адрес: начало %{start}, край %{end}",
     "spellOutAddress": "Прочети целия адрес буква по буква"
+  },
+  "keyRotation": {
+    "title": "Key rotation",
+    "on": "On",
+    "off": "Off",
+    "explain": "With key rotation on, every transaction you sign is sent as a Batch that also moves your account to a new one-time key. Each key signs once and is replaced in the same transaction, so the key that signs is never left on the ledger as your signing key. The keys come from your secret numbers: there is nothing new to back up. Turning it on disables the master key of this account and costs two transaction fees. Each later transaction costs four times the normal fee.",
+    "otherWallets": "While key rotation is on, other wallets that import the same secret numbers cannot sign for this account.",
+    "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
+    "enable": "Turn on key rotation",
+    "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
+    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "errors": {
+      "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
+      "secret-mismatch": "These secret numbers belong to another account.",
+      "batch-not-enabled": "This network does not have Batch transactions (BatchV1_1) enabled.",
+      "regular-key-exists": "This account already has a regular key. Remove it first.",
+      "signer-list-exists": "This account has a signer list. Key rotation does not support it yet.",
+      "master-disabled": "The master key of this account is already disabled.",
+      "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
+      "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
+    }
+  },
+  "moment": {
+    "calendar": {
+      "sameDay": "[Днес в] LT",
+      "nextDay": "[Утре в] LT",
+      "nextWeek": "dddd [в] LT",
+      "lastDay": "[Вчера в] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "H:mm:ss",
+      "LT": "H:mm",
+      "L": "D.MM.YYYY",
+      "LL": "D MMMM YYYY",
+      "LLL": "D MMMM YYYY H:mm",
+      "LLLL": "dddd, D MMMM YYYY H:mm"
+    },
+    "invalidDate": "Invalid date",
+    "relativeTime": {
+      "future": "след %s",
+      "past": "преди %s",
+      "s": "няколко секунди",
+      "ss": "%d секунди",
+      "m": "минута",
+      "mm": "%d минути",
+      "h": "час",
+      "hh": "%d часа",
+      "d": "ден",
+      "dd": "%d дена",
+      "w": "седмица",
+      "ww": "%d седмици",
+      "M": "месец",
+      "MM": "%d месеца",
+      "y": "година",
+      "yy": "%d години"
+    },
+    "months": [
+      "януари",
+      "февруари",
+      "март",
+      "април",
+      "май",
+      "юни",
+      "юли",
+      "август",
+      "септември",
+      "октомври",
+      "ноември",
+      "декември"
+    ],
+    "monthsShort": [
+      "яну",
+      "фев",
+      "мар",
+      "апр",
+      "май",
+      "юни",
+      "юли",
+      "авг",
+      "сеп",
+      "окт",
+      "ное",
+      "дек"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 7
+    },
+    "weekdays": [
+      "неделя",
+      "понеделник",
+      "вторник",
+      "сряда",
+      "четвъртък",
+      "петък",
+      "събота"
+    ],
+    "weekdaysMin": [
+      "нд",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "weekdaysShort": [
+      "нед",
+      "пон",
+      "вто",
+      "сря",
+      "чет",
+      "пет",
+      "съб"
+    ],
+    "abbr": "bg"
   }
 }

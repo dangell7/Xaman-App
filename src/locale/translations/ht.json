@@ -1856,121 +1856,6 @@
     "existingButtonSupport": "Kontakte sipò",
     "existingButtonContinue": "Kontinye"
   },
-  "moment": {
-    "calendar": {
-      "sameDay": "[Today at] LT",
-      "nextDay": "[Tomorrow at] LT",
-      "nextWeek": "dddd [at] LT",
-      "lastDay": "[Yesterday at] LT",
-      "lastWeek": "[Last] dddd [at] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "h:mm:ss A",
-      "LT": "h:mm A",
-      "L": "MM/DD/YYYY",
-      "LL": "MMMM D, YYYY",
-      "LLL": "MMMM D, YYYY h:mm A",
-      "LLLL": "dddd, MMMM D, YYYY h:mm A"
-    },
-    "invalidDate": "Invalid date",
-    "relativeTime": {
-      "future": "in %s",
-      "past": "%s ago",
-      "s": "a few seconds",
-      "ss": "%d seconds",
-      "m": "a minute",
-      "mm": "%d minutes",
-      "h": "an hour",
-      "hh": "%d hours",
-      "d": "a day",
-      "dd": "%d days",
-      "w": "a week",
-      "ww": "%d weeks",
-      "M": "a month",
-      "MM": "%d months",
-      "y": "a year",
-      "yy": "%d years"
-    },
-    "months": [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December"
-    ],
-    "monthsShort": [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec"
-    ],
-    "week": {
-      "dow": 0,
-      "doy": 6
-    },
-    "weekdays": [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ],
-    "weekdaysMin": [
-      "Su",
-      "Mo",
-      "Tu",
-      "We",
-      "Th",
-      "Fr",
-      "Sa"
-    ],
-    "weekdaysShort": [
-      "Sun",
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat"
-    ],
-    "eras": [
-      {
-        "since": "0001-01-01",
-        "until": null,
-        "offset": 1,
-        "name": "Anno Domini",
-        "narrow": "AD",
-        "abbr": "AD"
-      },
-      {
-        "since": "0000-12-31",
-        "until": null,
-        "offset": 1,
-        "name": "Before Christ",
-        "narrow": "BC",
-        "abbr": "BC"
-      }
-    ],
-    "abbr": "en"
-  },
   "delegation": {
     "authorisations": "Otorizasyon",
     "owner": "Kont akòde otorizasyon",
@@ -2154,5 +2039,141 @@
     "qrCodeScanned": "Kòd QR la eskane",
     "addressStartsEnds": "Adrès ki kòmanse ak %{start} epi ki fini ak %{end}",
     "spellOutAddress": "Eple tout adrès la"
+  },
+  "keyRotation": {
+    "title": "Key rotation",
+    "on": "On",
+    "off": "Off",
+    "explain": "With key rotation on, every transaction you sign is sent as a Batch that also moves your account to a new one-time key. Each key signs once and is replaced in the same transaction, so the key that signs is never left on the ledger as your signing key. The keys come from your secret numbers: there is nothing new to back up. Turning it on disables the master key of this account and costs two transaction fees. Each later transaction costs four times the normal fee.",
+    "otherWallets": "While key rotation is on, other wallets that import the same secret numbers cannot sign for this account.",
+    "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
+    "enable": "Turn on key rotation",
+    "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
+    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "errors": {
+      "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
+      "secret-mismatch": "These secret numbers belong to another account.",
+      "batch-not-enabled": "This network does not have Batch transactions (BatchV1_1) enabled.",
+      "regular-key-exists": "This account already has a regular key. Remove it first.",
+      "signer-list-exists": "This account has a signer list. Key rotation does not support it yet.",
+      "master-disabled": "The master key of this account is already disabled.",
+      "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
+      "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
+    }
+  },
+  "moment": {
+    "calendar": {
+      "sameDay": "[Today at] LT",
+      "nextDay": "[Tomorrow at] LT",
+      "nextWeek": "dddd [at] LT",
+      "lastDay": "[Yesterday at] LT",
+      "lastWeek": "[Last] dddd [at] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "h:mm:ss A",
+      "LT": "h:mm A",
+      "L": "MM/DD/YYYY",
+      "LL": "MMMM D, YYYY",
+      "LLL": "MMMM D, YYYY h:mm A",
+      "LLLL": "dddd, MMMM D, YYYY h:mm A"
+    },
+    "invalidDate": "Invalid date",
+    "relativeTime": {
+      "future": "in %s",
+      "past": "%s ago",
+      "s": "a few seconds",
+      "ss": "%d seconds",
+      "m": "a minute",
+      "mm": "%d minutes",
+      "h": "an hour",
+      "hh": "%d hours",
+      "d": "a day",
+      "dd": "%d days",
+      "w": "a week",
+      "ww": "%d weeks",
+      "M": "a month",
+      "MM": "%d months",
+      "y": "a year",
+      "yy": "%d years"
+    },
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "monthsShort": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "week": {
+      "dow": 0,
+      "doy": 6
+    },
+    "weekdays": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "weekdaysMin": [
+      "Su",
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa"
+    ],
+    "weekdaysShort": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "eras": [
+      {
+        "since": "0001-01-01",
+        "until": null,
+        "offset": 1,
+        "name": "Anno Domini",
+        "narrow": "AD",
+        "abbr": "AD"
+      },
+      {
+        "since": "0000-12-31",
+        "until": null,
+        "offset": 1,
+        "name": "Before Christ",
+        "narrow": "BC",
+        "abbr": "BC"
+      }
+    ],
+    "abbr": "en"
   }
 }

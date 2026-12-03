@@ -1856,98 +1856,6 @@
     "existingButtonSupport": "Contactează suportul",
     "existingButtonContinue": "Continuă"
   },
-  "moment": {
-    "calendar": {
-      "sameDay": "[azi la] LT",
-      "nextDay": "[mâine la] LT",
-      "nextWeek": "dddd [la] LT",
-      "lastDay": "[ieri la] LT",
-      "lastWeek": "[fosta] dddd [la] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "H:mm:ss",
-      "LT": "H:mm",
-      "L": "DD.MM.YYYY",
-      "LL": "D MMMM YYYY",
-      "LLL": "D MMMM YYYY H:mm",
-      "LLLL": "dddd, D MMMM YYYY H:mm"
-    },
-    "invalidDate": "Invalid date",
-    "ordinal": "%d",
-    "relativeTime": {
-      "future": "peste %s",
-      "past": "%s în urmă",
-      "s": "câteva secunde",
-      "m": "un minut",
-      "h": "o oră",
-      "d": "o zi",
-      "w": "o săptămână",
-      "M": "o lună",
-      "y": "un an"
-    },
-    "months": [
-      "ianuarie",
-      "februarie",
-      "martie",
-      "aprilie",
-      "mai",
-      "iunie",
-      "iulie",
-      "august",
-      "septembrie",
-      "octombrie",
-      "noiembrie",
-      "decembrie"
-    ],
-    "monthsShort": [
-      "ian.",
-      "feb.",
-      "mart.",
-      "apr.",
-      "mai",
-      "iun.",
-      "iul.",
-      "aug.",
-      "sept.",
-      "oct.",
-      "nov.",
-      "dec."
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 7
-    },
-    "weekdays": [
-      "duminică",
-      "luni",
-      "marți",
-      "miercuri",
-      "joi",
-      "vineri",
-      "sâmbătă"
-    ],
-    "weekdaysMin": [
-      "Du",
-      "Lu",
-      "Ma",
-      "Mi",
-      "Jo",
-      "Vi",
-      "Sâ"
-    ],
-    "weekdaysShort": [
-      "Dum",
-      "Lun",
-      "Mar",
-      "Mie",
-      "Joi",
-      "Vin",
-      "Sâm"
-    ],
-    "monthsParseExact": true,
-    "abbr": "ro"
-  },
   "delegation": {
     "authorisations": "Autorizații",
     "owner": "Permisiuni de acordare a contului",
@@ -2131,5 +2039,118 @@
     "qrCodeScanned": "Cod QR scanat",
     "addressStartsEnds": "Adresă care începe cu %{start} și se termină cu %{end}",
     "spellOutAddress": "Citește întreaga adresă literă cu literă"
+  },
+  "keyRotation": {
+    "title": "Key rotation",
+    "on": "On",
+    "off": "Off",
+    "explain": "With key rotation on, every transaction you sign is sent as a Batch that also moves your account to a new one-time key. Each key signs once and is replaced in the same transaction, so the key that signs is never left on the ledger as your signing key. The keys come from your secret numbers: there is nothing new to back up. Turning it on disables the master key of this account and costs two transaction fees. Each later transaction costs four times the normal fee.",
+    "otherWallets": "While key rotation is on, other wallets that import the same secret numbers cannot sign for this account.",
+    "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
+    "enable": "Turn on key rotation",
+    "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
+    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "errors": {
+      "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
+      "secret-mismatch": "These secret numbers belong to another account.",
+      "batch-not-enabled": "This network does not have Batch transactions (BatchV1_1) enabled.",
+      "regular-key-exists": "This account already has a regular key. Remove it first.",
+      "signer-list-exists": "This account has a signer list. Key rotation does not support it yet.",
+      "master-disabled": "The master key of this account is already disabled.",
+      "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
+      "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
+    }
+  },
+  "moment": {
+    "calendar": {
+      "sameDay": "[azi la] LT",
+      "nextDay": "[mâine la] LT",
+      "nextWeek": "dddd [la] LT",
+      "lastDay": "[ieri la] LT",
+      "lastWeek": "[fosta] dddd [la] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "H:mm:ss",
+      "LT": "H:mm",
+      "L": "DD.MM.YYYY",
+      "LL": "D MMMM YYYY",
+      "LLL": "D MMMM YYYY H:mm",
+      "LLLL": "dddd, D MMMM YYYY H:mm"
+    },
+    "invalidDate": "Invalid date",
+    "ordinal": "%d",
+    "relativeTime": {
+      "future": "peste %s",
+      "past": "%s în urmă",
+      "s": "câteva secunde",
+      "m": "un minut",
+      "h": "o oră",
+      "d": "o zi",
+      "w": "o săptămână",
+      "M": "o lună",
+      "y": "un an"
+    },
+    "months": [
+      "ianuarie",
+      "februarie",
+      "martie",
+      "aprilie",
+      "mai",
+      "iunie",
+      "iulie",
+      "august",
+      "septembrie",
+      "octombrie",
+      "noiembrie",
+      "decembrie"
+    ],
+    "monthsShort": [
+      "ian.",
+      "feb.",
+      "mart.",
+      "apr.",
+      "mai",
+      "iun.",
+      "iul.",
+      "aug.",
+      "sept.",
+      "oct.",
+      "nov.",
+      "dec."
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 7
+    },
+    "weekdays": [
+      "duminică",
+      "luni",
+      "marți",
+      "miercuri",
+      "joi",
+      "vineri",
+      "sâmbătă"
+    ],
+    "weekdaysMin": [
+      "Du",
+      "Lu",
+      "Ma",
+      "Mi",
+      "Jo",
+      "Vi",
+      "Sâ"
+    ],
+    "weekdaysShort": [
+      "Dum",
+      "Lun",
+      "Mar",
+      "Mie",
+      "Joi",
+      "Vin",
+      "Sâm"
+    ],
+    "monthsParseExact": true,
+    "abbr": "ro"
   }
 }

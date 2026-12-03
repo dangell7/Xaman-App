@@ -65,11 +65,15 @@ describe('signWithRotation', () => {
         expect(d.accountRoot).not.toHaveBeenCalled();
     });
 
-    it('refuses when the live key is already on ledger', async () => {
+    it('still signs, and rotates away, when the live key is already on ledger', async () => {
         const live = deriveRotationKey(ENTROPY, 0, MASTER, 28);
-        await expect(
-            signWithRotation(input(), deps(30, 28, [{ validated: true, tx_json: { SigningPubKey: live.publicKey } }])),
-        ).rejects.toThrow('rotate it first');
+        const signed = await signWithRotation(
+            input(),
+            deps(30, 28, [{ validated: true, tx_json: { SigningPubKey: live.publicKey } }]),
+        );
+        expect(signed.exposed).toBe(true);
+        expect(signed.nextKeyIndex).toBe(31);
+        expect((await signWithRotation(input(), deps())).exposed).toBe(false);
     });
 
     it('refuses when the ledger does not show a rotating account', async () => {

@@ -15,7 +15,7 @@ import { buildRotationBatch, rotationRefusal, TxJson } from './batch';
 import { deriveRotationKey, rotationKeySigner } from './derive';
 import { rotationState, isLiveKeyExposed, AccountRootFields } from './liveKey';
 
-export type RotationSignErrorCode = 'refused' | 'not-rotating' | 'exposed';
+export type RotationSignErrorCode = 'refused' | 'not-rotating';
 
 export class RotationSignError extends Error {
     constructor(
@@ -52,6 +52,8 @@ export interface RotationSigned {
     signerPubKey: string;
     keyIndex: number;
     nextKeyIndex: number;
+    /** the signing key was already on ledger before this transaction */
+    exposed: boolean;
 }
 
 export const signWithRotation = async (
@@ -68,9 +70,9 @@ export const signWithRotation = async (
     if (!state.rotating) {
         throw new RotationSignError('not-rotating', `This account is not using key rotation (${state.reason})`);
     }
-    if (isLiveKeyExposed(state.liveKey.publicKey, await deps.accountTx(input.masterAddress))) {
-        throw new RotationSignError('exposed', 'The current signing key is already on ledger: rotate it first');
-    }
+    // An outer Batch that failed with a tec code leaves the live key revealed. Signing is not refused:
+    // this Batch rotates away from it, and a standalone rotation would be signed by the same key.
+    const exposed = isLiveKeyExposed(state.liveKey.publicKey, await deps.accountTx(input.masterAddress));
 
     const nextKeyIndex = accountRoot.Sequence + 1;
     const batch = buildRotationBatch({
@@ -93,6 +95,7 @@ export const signWithRotation = async (
         signerPubKey: state.liveKey.publicKey,
         keyIndex: state.liveKey.index,
         nextKeyIndex,
+        exposed,
     };
 };
 
@@ -127,5 +130,6 @@ export const signRotateNow = async (
         signerPubKey: state.liveKey.publicKey,
         keyIndex: state.liveKey.index,
         nextKeyIndex: index,
+        exposed: false,
     };
 };

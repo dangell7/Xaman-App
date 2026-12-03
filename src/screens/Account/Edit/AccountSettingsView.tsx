@@ -29,6 +29,8 @@ import Localize from '@locale';
 import { PickerModalProps } from '@screens/Global/Picker';
 import { AccountImportViewProps } from '@screens/Account/Add/Import';
 import { ChangePassphraseViewProps } from '@screens/Account/Edit/ChangePassphrase';
+import { KeyRotationViewProps } from '@screens/Account/Edit/KeyRotation';
+import rotationSecrets from '@common/libs/rotationSecrets';
 import { ChangeTangemSecurityViewProps } from '@screens/Account/Edit/ChangeTangemSecurity';
 import { IdentifyTangemCardViewProps } from '@screens/Account/Edit/IdentifyTangemCard';
 import { AuthenticateOverlayProps } from '@screens/Overlay/Authenticate';
@@ -355,6 +357,11 @@ class AccountSettingsView extends Component<Props, State> {
         Navigator.push<ChangePassphraseViewProps>(AppScreens.Account.Edit.ChangePassphrase, { account });
     };
 
+    showKeyRotation = () => {
+        const { account } = this.props;
+        Navigator.push<KeyRotationViewProps>(AppScreens.Account.Edit.KeyRotation, { account });
+    };
+
     showIdentifyTangemCard = () => {
         const { account } = this.state;
 
@@ -591,6 +598,18 @@ class AccountSettingsView extends Component<Props, State> {
                                     onPress={this.showChangePassphrase}
                                 />
                             )}
+                        {account.accessLevel === AccessLevels.Full && account.type !== AccountTypes.Tangem && (
+                            <SettingsRow
+                                testID="key-rotation-button"
+                                label={Localize.t('keyRotation.title')}
+                                value={Localize.t(
+                                    rotationSecrets.isKnown(account.publicKey) && account.flags?.disableMasterKey
+                                        ? 'keyRotation.on'
+                                        : 'keyRotation.off',
+                                )}
+                                onPress={this.showKeyRotation}
+                            />
+                        )}
                         {account.type === AccountTypes.Tangem && (
                             <SettingsRow
                                 label={Localize.t('account.cardEnforcedSecurity')}

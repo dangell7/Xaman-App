@@ -1856,98 +1856,6 @@
     "existingButtonSupport": "Зв'язатися з підтримкою",
     "existingButtonContinue": "Продовжити"
   },
-  "moment": {
-    "calendar": {
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD.MM.YYYY",
-      "LL": "D MMMM YYYY р.",
-      "LLL": "D MMMM YYYY р., HH:mm",
-      "LLLL": "dddd, D MMMM YYYY р., HH:mm"
-    },
-    "invalidDate": "Invalid date",
-    "relativeTime": {
-      "future": "за %s",
-      "past": "%s тому",
-      "s": "декілька секунд",
-      "h": "годину",
-      "d": "день",
-      "w": "a week",
-      "ww": "%d weeks",
-      "M": "місяць",
-      "y": "рік"
-    },
-    "months": {
-      "format": [
-        "січня",
-        "лютого",
-        "березня",
-        "квітня",
-        "травня",
-        "червня",
-        "липня",
-        "серпня",
-        "вересня",
-        "жовтня",
-        "листопада",
-        "грудня"
-      ],
-      "standalone": [
-        "січень",
-        "лютий",
-        "березень",
-        "квітень",
-        "травень",
-        "червень",
-        "липень",
-        "серпень",
-        "вересень",
-        "жовтень",
-        "листопад",
-        "грудень"
-      ]
-    },
-    "monthsShort": [
-      "січ",
-      "лют",
-      "бер",
-      "квіт",
-      "трав",
-      "черв",
-      "лип",
-      "серп",
-      "вер",
-      "жовт",
-      "лист",
-      "груд"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 7
-    },
-    "weekdaysMin": [
-      "нд",
-      "пн",
-      "вт",
-      "ср",
-      "чт",
-      "пт",
-      "сб"
-    ],
-    "weekdaysShort": [
-      "нд",
-      "пн",
-      "вт",
-      "ср",
-      "чт",
-      "пт",
-      "сб"
-    ],
-    "abbr": "uk"
-  },
   "delegation": {
     "authorisations": "Авторизації",
     "owner": "Надання дозволів для облікового запису",
@@ -2131,5 +2039,118 @@
     "qrCodeScanned": "QR-код відскановано",
     "addressStartsEnds": "Адреса: початок %{start}, кінець %{end}",
     "spellOutAddress": "Прочитати всю адресу по літерах"
+  },
+  "keyRotation": {
+    "title": "Key rotation",
+    "on": "On",
+    "off": "Off",
+    "explain": "With key rotation on, every transaction you sign is sent as a Batch that also moves your account to a new one-time key. Each key signs once and is replaced in the same transaction, so the key that signs is never left on the ledger as your signing key. The keys come from your secret numbers: there is nothing new to back up. Turning it on disables the master key of this account and costs two transaction fees. Each later transaction costs four times the normal fee.",
+    "otherWallets": "While key rotation is on, other wallets that import the same secret numbers cannot sign for this account.",
+    "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
+    "enable": "Turn on key rotation",
+    "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
+    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "errors": {
+      "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
+      "secret-mismatch": "These secret numbers belong to another account.",
+      "batch-not-enabled": "This network does not have Batch transactions (BatchV1_1) enabled.",
+      "regular-key-exists": "This account already has a regular key. Remove it first.",
+      "signer-list-exists": "This account has a signer list. Key rotation does not support it yet.",
+      "master-disabled": "The master key of this account is already disabled.",
+      "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
+      "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
+    }
+  },
+  "moment": {
+    "calendar": {
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD.MM.YYYY",
+      "LL": "D MMMM YYYY р.",
+      "LLL": "D MMMM YYYY р., HH:mm",
+      "LLLL": "dddd, D MMMM YYYY р., HH:mm"
+    },
+    "invalidDate": "Invalid date",
+    "relativeTime": {
+      "future": "за %s",
+      "past": "%s тому",
+      "s": "декілька секунд",
+      "h": "годину",
+      "d": "день",
+      "w": "a week",
+      "ww": "%d weeks",
+      "M": "місяць",
+      "y": "рік"
+    },
+    "months": {
+      "format": [
+        "січня",
+        "лютого",
+        "березня",
+        "квітня",
+        "травня",
+        "червня",
+        "липня",
+        "серпня",
+        "вересня",
+        "жовтня",
+        "листопада",
+        "грудня"
+      ],
+      "standalone": [
+        "січень",
+        "лютий",
+        "березень",
+        "квітень",
+        "травень",
+        "червень",
+        "липень",
+        "серпень",
+        "вересень",
+        "жовтень",
+        "листопад",
+        "грудень"
+      ]
+    },
+    "monthsShort": [
+      "січ",
+      "лют",
+      "бер",
+      "квіт",
+      "трав",
+      "черв",
+      "лип",
+      "серп",
+      "вер",
+      "жовт",
+      "лист",
+      "груд"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 7
+    },
+    "weekdaysMin": [
+      "нд",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "weekdaysShort": [
+      "нд",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "abbr": "uk"
   }
 }

@@ -1856,105 +1856,6 @@
     "existingButtonSupport": "联系客服",
     "existingButtonContinue": "继续"
   },
-  "moment": {
-    "calendar": {
-      "sameDay": "[今天]LT",
-      "nextDay": "[明天]LT",
-      "lastDay": "[昨天]LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "YYYY/MM/DD",
-      "LL": "YYYY年M月D日",
-      "LLL": "YYYY年M月D日Ah点mm分",
-      "LLLL": "YYYY年M月D日ddddAh点mm分",
-      "l": "YYYY/M/D",
-      "ll": "YYYY年M月D日",
-      "lll": "YYYY年M月D日 HH:mm",
-      "llll": "YYYY年M月D日dddd HH:mm"
-    },
-    "invalidDate": "日期无效",
-    "relativeTime": {
-      "future": "%s后",
-      "past": "%s前",
-      "s": "几秒",
-      "ss": "%d 秒",
-      "m": "1 分钟",
-      "mm": "%d 分钟",
-      "h": "1 小时",
-      "hh": "%d 小时",
-      "d": "1 天",
-      "dd": "%d 天",
-      "w": "1 周",
-      "ww": "%d 周",
-      "M": "1 个月",
-      "MM": "%d 个月",
-      "y": "1 年",
-      "yy": "%d 年"
-    },
-    "months": [
-      "一月",
-      "二月",
-      "三月",
-      "四月",
-      "五月",
-      "六月",
-      "七月",
-      "八月",
-      "九月",
-      "十月",
-      "十一月",
-      "十二月"
-    ],
-    "monthsShort": [
-      "1月",
-      "2月",
-      "3月",
-      "4月",
-      "5月",
-      "6月",
-      "7月",
-      "8月",
-      "9月",
-      "10月",
-      "11月",
-      "12月"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "星期日",
-      "星期一",
-      "星期二",
-      "星期三",
-      "星期四",
-      "星期五",
-      "星期六"
-    ],
-    "weekdaysMin": [
-      "日",
-      "一",
-      "二",
-      "三",
-      "四",
-      "五",
-      "六"
-    ],
-    "weekdaysShort": [
-      "周日",
-      "周一",
-      "周二",
-      "周三",
-      "周四",
-      "周五",
-      "周六"
-    ],
-    "abbr": "zh-cn"
-  },
   "delegation": {
     "authorisations": "授权",
     "owner": "账户授予权限",
@@ -2138,5 +2039,125 @@
     "qrCodeScanned": "已扫描二维码",
     "addressStartsEnds": "地址开头为 %{start}，结尾为 %{end}",
     "spellOutAddress": "逐字读出完整地址"
+  },
+  "keyRotation": {
+    "title": "Key rotation",
+    "on": "On",
+    "off": "Off",
+    "explain": "With key rotation on, every transaction you sign is sent as a Batch that also moves your account to a new one-time key. Each key signs once and is replaced in the same transaction, so the key that signs is never left on the ledger as your signing key. The keys come from your secret numbers: there is nothing new to back up. Turning it on disables the master key of this account and costs two transaction fees. Each later transaction costs four times the normal fee.",
+    "otherWallets": "While key rotation is on, other wallets that import the same secret numbers cannot sign for this account.",
+    "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
+    "enable": "Turn on key rotation",
+    "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
+    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "errors": {
+      "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
+      "secret-mismatch": "These secret numbers belong to another account.",
+      "batch-not-enabled": "This network does not have Batch transactions (BatchV1_1) enabled.",
+      "regular-key-exists": "This account already has a regular key. Remove it first.",
+      "signer-list-exists": "This account has a signer list. Key rotation does not support it yet.",
+      "master-disabled": "The master key of this account is already disabled.",
+      "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
+      "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
+    }
+  },
+  "moment": {
+    "calendar": {
+      "sameDay": "[今天]LT",
+      "nextDay": "[明天]LT",
+      "lastDay": "[昨天]LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "YYYY/MM/DD",
+      "LL": "YYYY年M月D日",
+      "LLL": "YYYY年M月D日Ah点mm分",
+      "LLLL": "YYYY年M月D日ddddAh点mm分",
+      "l": "YYYY/M/D",
+      "ll": "YYYY年M月D日",
+      "lll": "YYYY年M月D日 HH:mm",
+      "llll": "YYYY年M月D日dddd HH:mm"
+    },
+    "invalidDate": "日期无效",
+    "relativeTime": {
+      "future": "%s后",
+      "past": "%s前",
+      "s": "几秒",
+      "ss": "%d 秒",
+      "m": "1 分钟",
+      "mm": "%d 分钟",
+      "h": "1 小时",
+      "hh": "%d 小时",
+      "d": "1 天",
+      "dd": "%d 天",
+      "w": "1 周",
+      "ww": "%d 周",
+      "M": "1 个月",
+      "MM": "%d 个月",
+      "y": "1 年",
+      "yy": "%d 年"
+    },
+    "months": [
+      "一月",
+      "二月",
+      "三月",
+      "四月",
+      "五月",
+      "六月",
+      "七月",
+      "八月",
+      "九月",
+      "十月",
+      "十一月",
+      "十二月"
+    ],
+    "monthsShort": [
+      "1月",
+      "2月",
+      "3月",
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月",
+      "10月",
+      "11月",
+      "12月"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "星期日",
+      "星期一",
+      "星期二",
+      "星期三",
+      "星期四",
+      "星期五",
+      "星期六"
+    ],
+    "weekdaysMin": [
+      "日",
+      "一",
+      "二",
+      "三",
+      "四",
+      "五",
+      "六"
+    ],
+    "weekdaysShort": [
+      "周日",
+      "周一",
+      "周二",
+      "周三",
+      "周四",
+      "周五",
+      "周六"
+    ],
+    "abbr": "zh-cn"
   }
 }

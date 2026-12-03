@@ -27,6 +27,8 @@ export interface Props {
     account: AccountModel;
     transaction: SignableTransaction;
     multiSign?: boolean;
+    // called with the account's encryption key once the vault opened, before signing (key rotation)
+    onEncryptionKey?: (encryptionKey: string) => Promise<void>;
     onDismissed: () => void;
     onSign: (signedObject: SignedObjectType, signedServiceFeeObject?: SignedObjectType) => void;
 }
