@@ -2,6 +2,7 @@ import Realm from 'realm';
 import { flatMap, has, filter, find, sortBy } from 'lodash';
 
 import Vault from '@common/libs/vault';
+import rotationSecrets from '@common/libs/rotationSecrets';
 import { degenVaultName } from '@common/utils/degenSecret';
 import { accountDetailsId } from '@common/helpers/accountNetwork';
 
@@ -276,6 +277,9 @@ class AccountRepository extends BaseRepository<AccountModel> {
                     await Vault.purge(account.publicKey);
                 }
 
+                // and the rotation entropy, which can derive every future signing key
+                await rotationSecrets.discard(account.publicKey);
+
                 // set the access level to Readonly
                 await this.update({
                     address: account.address,
@@ -300,6 +304,11 @@ class AccountRepository extends BaseRepository<AccountModel> {
         // remove private key if account has full access
         if (account.accessLevel === AccessLevels.Full) {
             await Vault.purge(account.publicKey);
+        }
+
+        // remove the rotation entropy of a key rotation account
+        if (account.publicKey) {
+            await rotationSecrets.discard(account.publicKey);
         }
 
         // remove the secret numbers of a degen account that was not backed up. The entry is registered

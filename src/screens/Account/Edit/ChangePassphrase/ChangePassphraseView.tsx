@@ -10,6 +10,7 @@ import { AppScreens } from '@common/constants';
 import { Navigator } from '@common/helpers/navigator';
 import { Toast } from '@common/helpers/interface';
 import Vault from '@common/libs/vault';
+import rotationSecrets from '@common/libs/rotationSecrets';
 
 import { AccountModel } from '@store/models';
 
@@ -64,8 +65,16 @@ class ChangePassphraseView extends Component<Props, State> {
         const { currentPassphrase, passphrase } = this.state;
 
         return new Promise((resolve, reject) => {
-            // reKey the account with new passphrase
-            Vault.reKey(account.publicKey, currentPassphrase, passphrase.value).then(resolve).catch(reject);
+            // reKey the account with new passphrase, together with its rotation entropy when it has one
+            rotationSecrets
+                .vaultNames(account.publicKey)
+                .then((names) =>
+                    names.length > 1
+                        ? Vault.reKeyBatch(names, currentPassphrase, passphrase.value)
+                        : Vault.reKey(account.publicKey, currentPassphrase, passphrase.value),
+                )
+                .then(resolve)
+                .catch(reject);
         });
     };
 

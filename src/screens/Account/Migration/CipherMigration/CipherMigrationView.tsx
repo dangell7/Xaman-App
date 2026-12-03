@@ -13,6 +13,7 @@ import { Navigator } from '@common/helpers/navigator';
 import Screens from '@common/constants/screens';
 
 import Vault from '@common/libs/vault';
+import { rotationVaultName } from '@common/libs/rotationSecrets';
 
 import { AccountRepository, CoreRepository } from '@store/repositories';
 import { AccountModel, CoreModel } from '@store/models';
@@ -119,6 +120,10 @@ class CipherMigrationView extends Component<Props, State> {
             try {
                 // reKey the account with same key
                 await Vault.reKey(account.publicKey, key, key);
+                // and its rotation entropy, which shares the key
+                if (await Vault.exist(rotationVaultName(account.publicKey))) {
+                    await Vault.reKey(rotationVaultName(account.publicKey), key, key);
+                }
 
                 // update the account encryption version
                 await AccountRepository.update({
