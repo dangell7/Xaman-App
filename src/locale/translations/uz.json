@@ -2059,7 +2059,12 @@
       "master-disabled": "The master key of this account is already disabled.",
       "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
       "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
-    }
+    },
+    "signOnlyRefused": "A sign-only request cannot be signed by an account with key rotation: it would reveal the key without rotating it.",
+    "rotateNow": "Rotate key now",
+    "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
+    "rotated": "The account moved to a new one-time key.",
+    "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
   },
   "moment": {
     "calendar": {

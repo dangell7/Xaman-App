@@ -71,11 +71,18 @@ export default class Storage {
                 await migrateDegenSecrets();
 
                 // Which accounts keep key rotation entropy (Xaman issue #293), for the signable accounts list.
-                // eslint-disable-next-line global-require
-                const { AccountRepository } = require('./repositories');
-                await rotationSecrets.load(
-                    (Array.from(AccountRepository.findAll()) as Array<{ publicKey: string }>).map((account) => account.publicKey),
-                );
+                // Never stops startup: without it a rotating account is only missing from the signable list.
+                try {
+                    // eslint-disable-next-line global-require
+                    const { AccountRepository } = require('./repositories');
+                    await rotationSecrets.load(
+                        (Array.from(AccountRepository.findAll()) as Array<{ publicKey: string }>).map(
+                            (account) => account.publicKey,
+                        ),
+                    );
+                } catch (error) {
+                    this.logger.warn('Unable to load key rotation accounts', error);
+                }
 
                 resolve();
             } catch (e) {
