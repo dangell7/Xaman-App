@@ -10,7 +10,7 @@
  */
 import { hmac } from '@noble/hashes/hmac';
 import { sha512 } from '@noble/hashes/sha512';
-import { libraries } from 'xrpl-accountlib';
+import { derive, libraries } from 'xrpl-accountlib';
 
 export const ROTATION_KEY_PREFIX = 'xaman-rotkey-v1';
 const ED25519_MARKER = 0xed;
@@ -72,3 +72,9 @@ export const deriveRotationKey = (
 export const entropyFromFamilySeed = (familySeed: string): Buffer => {
     return Buffer.from(libraries.rippleAddressCodec.decodeSeed(familySeed).bytes);
 };
+
+/**
+ * The accountlib signer for a rotation key. A regular key signs as a single signer on a transaction
+ * whose Account is the master address; signAs() would make it a multi-sign signature instead.
+ */
+export const rotationKeySigner = (key: RotationKey) => derive.familySeed(key.familySeed, { algorithm: 'ed25519' });
