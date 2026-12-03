@@ -1856,6 +1856,137 @@
     "existingButtonSupport": "Связаться с поддержкой",
     "existingButtonContinue": "Продолжить"
   },
+  "moment": {
+    "calendar": {
+      "sameDay": "[Сегодня, в] LT",
+      "nextDay": "[Завтра, в] LT",
+      "lastDay": "[Вчера, в] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "H:mm:ss",
+      "LT": "H:mm",
+      "L": "DD.MM.YYYY",
+      "LL": "D MMMM YYYY г.",
+      "LLL": "D MMMM YYYY г., H:mm",
+      "LLLL": "dddd, D MMMM YYYY г., H:mm"
+    },
+    "invalidDate": "Неверная дата",
+    "relativeTime": {
+      "future": "через %s",
+      "past": "%s назад",
+      "s": "несколько секунд",
+      "h": "час",
+      "d": "день",
+      "w": "неделя",
+      "M": "месяц",
+      "y": "год"
+    },
+    "months": {
+      "format": [
+        "января",
+        "февраля",
+        "марта",
+        "апреля",
+        "мая",
+        "июня",
+        "июля",
+        "августа",
+        "сентября",
+        "октября",
+        "ноября",
+        "декабря"
+      ],
+      "standalone": [
+        "январь",
+        "февраль",
+        "март",
+        "апрель",
+        "май",
+        "июнь",
+        "июль",
+        "август",
+        "сентябрь",
+        "октябрь",
+        "ноябрь",
+        "декабрь"
+      ]
+    },
+    "monthsShort": {
+      "format": [
+        "янв.",
+        "февр.",
+        "мар.",
+        "апр.",
+        "мая",
+        "июня",
+        "июля",
+        "авг.",
+        "сент.",
+        "окт.",
+        "нояб.",
+        "дек."
+      ],
+      "standalone": [
+        "янв.",
+        "февр.",
+        "март",
+        "апр.",
+        "май",
+        "июнь",
+        "июль",
+        "авг.",
+        "сент.",
+        "окт.",
+        "нояб.",
+        "дек."
+      ]
+    },
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": {
+      "standalone": [
+        "воскресенье",
+        "понедельник",
+        "вторник",
+        "среда",
+        "четверг",
+        "пятница",
+        "суббота"
+      ],
+      "format": [
+        "воскресенье",
+        "понедельник",
+        "вторник",
+        "среду",
+        "четверг",
+        "пятницу",
+        "субботу"
+      ],
+      "isFormat": "/\\[ ?[Вв] ?(?:прошлую|следующую|эту)? ?] ?dddd/"
+    },
+    "weekdaysMin": [
+      "вс",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "weekdaysShort": [
+      "вс",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "abbr": "ru"
+  },
   "delegation": {
     "authorisations": "Разрешения",
     "owner": "Разрешения на предоставление учетной записи",
@@ -2049,7 +2180,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,136 +2196,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameDay": "[Сегодня, в] LT",
-      "nextDay": "[Завтра, в] LT",
-      "lastDay": "[Вчера, в] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "H:mm:ss",
-      "LT": "H:mm",
-      "L": "DD.MM.YYYY",
-      "LL": "D MMMM YYYY г.",
-      "LLL": "D MMMM YYYY г., H:mm",
-      "LLLL": "dddd, D MMMM YYYY г., H:mm"
-    },
-    "invalidDate": "Неверная дата",
-    "relativeTime": {
-      "future": "через %s",
-      "past": "%s назад",
-      "s": "несколько секунд",
-      "h": "час",
-      "d": "день",
-      "w": "неделя",
-      "M": "месяц",
-      "y": "год"
-    },
-    "months": {
-      "format": [
-        "января",
-        "февраля",
-        "марта",
-        "апреля",
-        "мая",
-        "июня",
-        "июля",
-        "августа",
-        "сентября",
-        "октября",
-        "ноября",
-        "декабря"
-      ],
-      "standalone": [
-        "январь",
-        "февраль",
-        "март",
-        "апрель",
-        "май",
-        "июнь",
-        "июль",
-        "август",
-        "сентябрь",
-        "октябрь",
-        "ноябрь",
-        "декабрь"
-      ]
-    },
-    "monthsShort": {
-      "format": [
-        "янв.",
-        "февр.",
-        "мар.",
-        "апр.",
-        "мая",
-        "июня",
-        "июля",
-        "авг.",
-        "сент.",
-        "окт.",
-        "нояб.",
-        "дек."
-      ],
-      "standalone": [
-        "янв.",
-        "февр.",
-        "март",
-        "апр.",
-        "май",
-        "июнь",
-        "июль",
-        "авг.",
-        "сент.",
-        "окт.",
-        "нояб.",
-        "дек."
-      ]
-    },
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": {
-      "standalone": [
-        "воскресенье",
-        "понедельник",
-        "вторник",
-        "среда",
-        "четверг",
-        "пятница",
-        "суббота"
-      ],
-      "format": [
-        "воскресенье",
-        "понедельник",
-        "вторник",
-        "среду",
-        "четверг",
-        "пятницу",
-        "субботу"
-      ],
-      "isFormat": "/\\[ ?[Вв] ?(?:прошлую|следующую|эту)? ?] ?dddd/"
-    },
-    "weekdaysMin": [
-      "вс",
-      "пн",
-      "вт",
-      "ср",
-      "чт",
-      "пт",
-      "сб"
-    ],
-    "weekdaysShort": [
-      "вс",
-      "пн",
-      "вт",
-      "ср",
-      "чт",
-      "пт",
-      "сб"
-    ],
-    "abbr": "ru"
   }
 }

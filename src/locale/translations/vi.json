@@ -1856,6 +1856,109 @@
     "existingButtonSupport": "Liên hệ hỗ trợ",
     "existingButtonContinue": "Tiếp tục"
   },
+  "moment": {
+    "calendar": {
+      "sameDay": "[Hôm nay lúc] LT",
+      "nextDay": "[Ngày mai lúc] LT",
+      "nextWeek": "dddd [tuần tới lúc] LT",
+      "lastDay": "[Hôm qua lúc] LT",
+      "lastWeek": "dddd [tuần trước lúc] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD/MM/YYYY",
+      "LL": "D MMMM [năm] YYYY",
+      "LLL": "D MMMM [năm] YYYY HH:mm",
+      "LLLL": "dddd, D MMMM [năm] YYYY HH:mm",
+      "l": "DD/M/YYYY",
+      "ll": "D MMM YYYY",
+      "lll": "D MMM YYYY HH:mm",
+      "llll": "ddd, D MMM YYYY HH:mm"
+    },
+    "invalidDate": "Ngày không hợp lệ",
+    "relativeTime": {
+      "future": "%s tới",
+      "past": "%s trước",
+      "s": "vài giây",
+      "ss": "%d giây",
+      "m": "một phút",
+      "mm": "%d phút",
+      "h": "một giờ",
+      "hh": "%d giờ",
+      "d": "một ngày",
+      "dd": "%d ngày",
+      "w": "một tuần",
+      "ww": "%d tuần",
+      "M": "một tháng",
+      "MM": "%d tháng",
+      "y": "một năm",
+      "yy": "%d năm"
+    },
+    "months": [
+      "tháng 1",
+      "tháng 2",
+      "tháng 3",
+      "tháng 4",
+      "tháng 5",
+      "tháng 6",
+      "tháng 7",
+      "tháng 8",
+      "tháng 9",
+      "tháng 10",
+      "tháng 11",
+      "tháng 12"
+    ],
+    "monthsShort": [
+      "Thg 01",
+      "Thg 02",
+      "Thg 03",
+      "Thg 04",
+      "Thg 05",
+      "Thg 06",
+      "Thg 07",
+      "Thg 08",
+      "Thg 09",
+      "Thg 10",
+      "Thg 11",
+      "Thg 12"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "chủ nhật",
+      "thứ hai",
+      "thứ ba",
+      "thứ tư",
+      "thứ năm",
+      "thứ sáu",
+      "thứ bảy"
+    ],
+    "weekdaysMin": [
+      "CN",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "weekdaysShort": [
+      "CN",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "monthsParseExact": true,
+    "weekdaysParseExact": true,
+    "abbr": "vi"
+  },
   "delegation": {
     "authorisations": "Ủy quyền",
     "owner": "Quyền cấp tài khoản",
@@ -2049,7 +2152,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,108 +2168,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameDay": "[Hôm nay lúc] LT",
-      "nextDay": "[Ngày mai lúc] LT",
-      "nextWeek": "dddd [tuần tới lúc] LT",
-      "lastDay": "[Hôm qua lúc] LT",
-      "lastWeek": "dddd [tuần trước lúc] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD/MM/YYYY",
-      "LL": "D MMMM [năm] YYYY",
-      "LLL": "D MMMM [năm] YYYY HH:mm",
-      "LLLL": "dddd, D MMMM [năm] YYYY HH:mm",
-      "l": "DD/M/YYYY",
-      "ll": "D MMM YYYY",
-      "lll": "D MMM YYYY HH:mm",
-      "llll": "ddd, D MMM YYYY HH:mm"
-    },
-    "invalidDate": "Ngày không hợp lệ",
-    "relativeTime": {
-      "future": "%s tới",
-      "past": "%s trước",
-      "s": "vài giây",
-      "ss": "%d giây",
-      "m": "một phút",
-      "mm": "%d phút",
-      "h": "một giờ",
-      "hh": "%d giờ",
-      "d": "một ngày",
-      "dd": "%d ngày",
-      "w": "một tuần",
-      "ww": "%d tuần",
-      "M": "một tháng",
-      "MM": "%d tháng",
-      "y": "một năm",
-      "yy": "%d năm"
-    },
-    "months": [
-      "tháng 1",
-      "tháng 2",
-      "tháng 3",
-      "tháng 4",
-      "tháng 5",
-      "tháng 6",
-      "tháng 7",
-      "tháng 8",
-      "tháng 9",
-      "tháng 10",
-      "tháng 11",
-      "tháng 12"
-    ],
-    "monthsShort": [
-      "Thg 01",
-      "Thg 02",
-      "Thg 03",
-      "Thg 04",
-      "Thg 05",
-      "Thg 06",
-      "Thg 07",
-      "Thg 08",
-      "Thg 09",
-      "Thg 10",
-      "Thg 11",
-      "Thg 12"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "chủ nhật",
-      "thứ hai",
-      "thứ ba",
-      "thứ tư",
-      "thứ năm",
-      "thứ sáu",
-      "thứ bảy"
-    ],
-    "weekdaysMin": [
-      "CN",
-      "T2",
-      "T3",
-      "T4",
-      "T5",
-      "T6",
-      "T7"
-    ],
-    "weekdaysShort": [
-      "CN",
-      "T2",
-      "T3",
-      "T4",
-      "T5",
-      "T6",
-      "T7"
-    ],
-    "monthsParseExact": true,
-    "weekdaysParseExact": true,
-    "abbr": "vi"
   }
 }

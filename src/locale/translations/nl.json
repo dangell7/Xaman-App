@@ -1856,6 +1856,90 @@
     "existingButtonSupport": "Contact opnemen",
     "existingButtonContinue": "Doorgaan"
   },
+  "moment": {
+    "calendar": {
+      "sameDay": "[vandaag om] LT",
+      "nextDay": "[morgen om] LT",
+      "nextWeek": "dddd [om] LT",
+      "lastDay": "[gisteren om] LT",
+      "lastWeek": "[afgelopen] dddd [om] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD-MM-YYYY",
+      "LL": "D MMMM YYYY",
+      "LLL": "D MMMM YYYY HH:mm",
+      "LLLL": "dddd D MMMM YYYY HH:mm"
+    },
+    "invalidDate": "Ongeldige datum",
+    "relativeTime": {
+      "future": "over %s",
+      "past": "%s geleden",
+      "s": "een paar seconden",
+      "ss": "%d seconden",
+      "m": "één minuut",
+      "mm": "%d minuten",
+      "h": "één uur",
+      "hh": "%d uur",
+      "d": "één dag",
+      "dd": "%d dagen",
+      "w": "één week",
+      "ww": "%d weken",
+      "M": "één maand",
+      "MM": "%d maanden",
+      "y": "één jaar",
+      "yy": "%d jaar"
+    },
+    "months": [
+      "januari",
+      "februari",
+      "maart",
+      "april",
+      "mei",
+      "juni",
+      "juli",
+      "augustus",
+      "september",
+      "oktober",
+      "november",
+      "december"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "zondag",
+      "maandag",
+      "dinsdag",
+      "woensdag",
+      "donderdag",
+      "vrijdag",
+      "zaterdag"
+    ],
+    "weekdaysMin": [
+      "zo",
+      "ma",
+      "di",
+      "wo",
+      "do",
+      "vr",
+      "za"
+    ],
+    "weekdaysShort": [
+      "zo.",
+      "ma.",
+      "di.",
+      "wo.",
+      "do.",
+      "vr.",
+      "za."
+    ],
+    "weekdaysParseExact": true,
+    "abbr": "nl"
+  },
   "delegation": {
     "authorisations": "Autorisaties",
     "owner": "Account dat rechten geeft",
@@ -2049,7 +2133,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,89 +2149,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameDay": "[vandaag om] LT",
-      "nextDay": "[morgen om] LT",
-      "nextWeek": "dddd [om] LT",
-      "lastDay": "[gisteren om] LT",
-      "lastWeek": "[afgelopen] dddd [om] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD-MM-YYYY",
-      "LL": "D MMMM YYYY",
-      "LLL": "D MMMM YYYY HH:mm",
-      "LLLL": "dddd D MMMM YYYY HH:mm"
-    },
-    "invalidDate": "Ongeldige datum",
-    "relativeTime": {
-      "future": "over %s",
-      "past": "%s geleden",
-      "s": "een paar seconden",
-      "ss": "%d seconden",
-      "m": "één minuut",
-      "mm": "%d minuten",
-      "h": "één uur",
-      "hh": "%d uur",
-      "d": "één dag",
-      "dd": "%d dagen",
-      "w": "één week",
-      "ww": "%d weken",
-      "M": "één maand",
-      "MM": "%d maanden",
-      "y": "één jaar",
-      "yy": "%d jaar"
-    },
-    "months": [
-      "januari",
-      "februari",
-      "maart",
-      "april",
-      "mei",
-      "juni",
-      "juli",
-      "augustus",
-      "september",
-      "oktober",
-      "november",
-      "december"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "zondag",
-      "maandag",
-      "dinsdag",
-      "woensdag",
-      "donderdag",
-      "vrijdag",
-      "zaterdag"
-    ],
-    "weekdaysMin": [
-      "zo",
-      "ma",
-      "di",
-      "wo",
-      "do",
-      "vr",
-      "za"
-    ],
-    "weekdaysShort": [
-      "zo.",
-      "ma.",
-      "di.",
-      "wo.",
-      "do.",
-      "vr.",
-      "za."
-    ],
-    "weekdaysParseExact": true,
-    "abbr": "nl"
   }
 }

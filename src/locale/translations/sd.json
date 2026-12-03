@@ -1856,6 +1856,104 @@
     "existingButtonSupport": "سپورٽ سان رابطو ڪريو",
     "existingButtonContinue": "جاري رکو"
   },
+  "moment": {
+    "calendar": {
+      "sameDay": "[اڄ] LT",
+      "nextDay": "[سڀاڻي] LT",
+      "nextWeek": "dddd [اڳين هفتي تي] LT",
+      "lastDay": "[ڪالهه] LT",
+      "lastWeek": "[گزريل هفتي] dddd [تي] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD/MM/YYYY",
+      "LL": "D MMMM YYYY",
+      "LLL": "D MMMM YYYY HH:mm",
+      "LLLL": "dddd، D MMMM YYYY HH:mm"
+    },
+    "invalidDate": "Invalid date",
+    "ordinal": "%d",
+    "relativeTime": {
+      "future": "%s پوء",
+      "past": "%s اڳ",
+      "s": "چند سيڪنڊ",
+      "ss": "%d سيڪنڊ",
+      "m": "هڪ منٽ",
+      "mm": "%d منٽ",
+      "h": "هڪ ڪلاڪ",
+      "hh": "%d ڪلاڪ",
+      "d": "هڪ ڏينهن",
+      "dd": "%d ڏينهن",
+      "w": "a week",
+      "ww": "%d weeks",
+      "M": "هڪ مهينو",
+      "MM": "%d مهينا",
+      "y": "هڪ سال",
+      "yy": "%d سال"
+    },
+    "months": [
+      "جنوري",
+      "فيبروري",
+      "مارچ",
+      "اپريل",
+      "مئي",
+      "جون",
+      "جولاءِ",
+      "آگسٽ",
+      "سيپٽمبر",
+      "آڪٽوبر",
+      "نومبر",
+      "ڊسمبر"
+    ],
+    "monthsShort": [
+      "جنوري",
+      "فيبروري",
+      "مارچ",
+      "اپريل",
+      "مئي",
+      "جون",
+      "جولاءِ",
+      "آگسٽ",
+      "سيپٽمبر",
+      "آڪٽوبر",
+      "نومبر",
+      "ڊسمبر"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "آچر",
+      "سومر",
+      "اڱارو",
+      "اربع",
+      "خميس",
+      "جمع",
+      "ڇنڇر"
+    ],
+    "weekdaysMin": [
+      "آچر",
+      "سومر",
+      "اڱارو",
+      "اربع",
+      "خميس",
+      "جمع",
+      "ڇنڇر"
+    ],
+    "weekdaysShort": [
+      "آچر",
+      "سومر",
+      "اڱارو",
+      "اربع",
+      "خميس",
+      "جمع",
+      "ڇنڇر"
+    ],
+    "abbr": "sd"
+  },
   "delegation": {
     "authorisations": "اختيارات",
     "owner": "اڪائونٽ جي اجازت ڏيڻ",
@@ -2049,7 +2147,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,103 +2163,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameDay": "[اڄ] LT",
-      "nextDay": "[سڀاڻي] LT",
-      "nextWeek": "dddd [اڳين هفتي تي] LT",
-      "lastDay": "[ڪالهه] LT",
-      "lastWeek": "[گزريل هفتي] dddd [تي] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD/MM/YYYY",
-      "LL": "D MMMM YYYY",
-      "LLL": "D MMMM YYYY HH:mm",
-      "LLLL": "dddd، D MMMM YYYY HH:mm"
-    },
-    "invalidDate": "Invalid date",
-    "ordinal": "%d",
-    "relativeTime": {
-      "future": "%s پوء",
-      "past": "%s اڳ",
-      "s": "چند سيڪنڊ",
-      "ss": "%d سيڪنڊ",
-      "m": "هڪ منٽ",
-      "mm": "%d منٽ",
-      "h": "هڪ ڪلاڪ",
-      "hh": "%d ڪلاڪ",
-      "d": "هڪ ڏينهن",
-      "dd": "%d ڏينهن",
-      "w": "a week",
-      "ww": "%d weeks",
-      "M": "هڪ مهينو",
-      "MM": "%d مهينا",
-      "y": "هڪ سال",
-      "yy": "%d سال"
-    },
-    "months": [
-      "جنوري",
-      "فيبروري",
-      "مارچ",
-      "اپريل",
-      "مئي",
-      "جون",
-      "جولاءِ",
-      "آگسٽ",
-      "سيپٽمبر",
-      "آڪٽوبر",
-      "نومبر",
-      "ڊسمبر"
-    ],
-    "monthsShort": [
-      "جنوري",
-      "فيبروري",
-      "مارچ",
-      "اپريل",
-      "مئي",
-      "جون",
-      "جولاءِ",
-      "آگسٽ",
-      "سيپٽمبر",
-      "آڪٽوبر",
-      "نومبر",
-      "ڊسمبر"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "آچر",
-      "سومر",
-      "اڱارو",
-      "اربع",
-      "خميس",
-      "جمع",
-      "ڇنڇر"
-    ],
-    "weekdaysMin": [
-      "آچر",
-      "سومر",
-      "اڱارو",
-      "اربع",
-      "خميس",
-      "جمع",
-      "ڇنڇر"
-    ],
-    "weekdaysShort": [
-      "آچر",
-      "سومر",
-      "اڱارو",
-      "اربع",
-      "خميس",
-      "جمع",
-      "ڇنڇر"
-    ],
-    "abbr": "sd"
   }
 }

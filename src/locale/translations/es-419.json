@@ -1856,6 +1856,86 @@
     "existingButtonSupport": "Contactar soporte",
     "existingButtonContinue": "Continuar"
   },
+  "moment": {
+    "calendar": {
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "H:mm:ss",
+      "LT": "H:mm",
+      "L": "DD/MM/YYYY",
+      "LL": "D [de] MMMM [de] YYYY",
+      "LLL": "D [de] MMMM [de] YYYY H:mm",
+      "LLLL": "dddd, D [de] MMMM [de] YYYY H:mm"
+    },
+    "invalidDate": "Fecha inválida",
+    "ordinal": "%dº",
+    "relativeTime": {
+      "future": "en %s",
+      "past": "hace %s",
+      "s": "unos segundos",
+      "ss": "%d segundos",
+      "m": "un minuto",
+      "mm": "%d minutos",
+      "h": "una hora",
+      "hh": "%d horas",
+      "d": "un día",
+      "dd": "%d días",
+      "w": "una semana",
+      "ww": "%d semanas",
+      "M": "un mes",
+      "MM": "%d meses",
+      "y": "un año",
+      "yy": "%d años"
+    },
+    "months": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "domingo",
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábado"
+    ],
+    "weekdaysMin": [
+      "do",
+      "lu",
+      "ma",
+      "mi",
+      "ju",
+      "vi",
+      "sá"
+    ],
+    "weekdaysShort": [
+      "dom.",
+      "lun.",
+      "mar.",
+      "mié.",
+      "jue.",
+      "vie.",
+      "sáb."
+    ],
+    "weekdaysParseExact": true,
+    "abbr": "es"
+  },
   "delegation": {
     "authorisations": "Autorizaciones",
     "owner": "Cuenta concediendo permisos",
@@ -2049,7 +2129,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,85 +2145,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "H:mm:ss",
-      "LT": "H:mm",
-      "L": "DD/MM/YYYY",
-      "LL": "D [de] MMMM [de] YYYY",
-      "LLL": "D [de] MMMM [de] YYYY H:mm",
-      "LLLL": "dddd, D [de] MMMM [de] YYYY H:mm"
-    },
-    "invalidDate": "Fecha inválida",
-    "ordinal": "%dº",
-    "relativeTime": {
-      "future": "en %s",
-      "past": "hace %s",
-      "s": "unos segundos",
-      "ss": "%d segundos",
-      "m": "un minuto",
-      "mm": "%d minutos",
-      "h": "una hora",
-      "hh": "%d horas",
-      "d": "un día",
-      "dd": "%d días",
-      "w": "una semana",
-      "ww": "%d semanas",
-      "M": "un mes",
-      "MM": "%d meses",
-      "y": "un año",
-      "yy": "%d años"
-    },
-    "months": [
-      "enero",
-      "febrero",
-      "marzo",
-      "abril",
-      "mayo",
-      "junio",
-      "julio",
-      "agosto",
-      "septiembre",
-      "octubre",
-      "noviembre",
-      "diciembre"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "domingo",
-      "lunes",
-      "martes",
-      "miércoles",
-      "jueves",
-      "viernes",
-      "sábado"
-    ],
-    "weekdaysMin": [
-      "do",
-      "lu",
-      "ma",
-      "mi",
-      "ju",
-      "vi",
-      "sá"
-    ],
-    "weekdaysShort": [
-      "dom.",
-      "lun.",
-      "mar.",
-      "mié.",
-      "jue.",
-      "vie.",
-      "sáb."
-    ],
-    "weekdaysParseExact": true,
-    "abbr": "es"
   }
 }

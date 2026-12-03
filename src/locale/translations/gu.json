@@ -1856,6 +1856,105 @@
     "existingButtonSupport": "સપોર્ટનો સંપર્ક કરો",
     "existingButtonContinue": "ચાલુ રાખો"
   },
+  "moment": {
+    "calendar": {
+      "sameDay": "[આજ] LT",
+      "nextDay": "[કાલે] LT",
+      "nextWeek": "dddd, LT",
+      "lastDay": "[ગઇકાલે] LT",
+      "lastWeek": "[પાછલા] dddd, LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "A h:mm:ss વાગ્યે",
+      "LT": "A h:mm વાગ્યે",
+      "L": "DD/MM/YYYY",
+      "LL": "D MMMM YYYY",
+      "LLL": "D MMMM YYYY, A h:mm વાગ્યે",
+      "LLLL": "dddd, D MMMM YYYY, A h:mm વાગ્યે"
+    },
+    "invalidDate": "Invalid date",
+    "ordinal": "%d",
+    "relativeTime": {
+      "future": "%s મા",
+      "past": "%s પહેલા",
+      "s": "અમુક પળો",
+      "ss": "%d સેકંડ",
+      "m": "એક મિનિટ",
+      "mm": "%d મિનિટ",
+      "h": "એક કલાક",
+      "hh": "%d કલાક",
+      "d": "એક દિવસ",
+      "dd": "%d દિવસ",
+      "w": "a week",
+      "ww": "%d weeks",
+      "M": "એક મહિનો",
+      "MM": "%d મહિનો",
+      "y": "એક વર્ષ",
+      "yy": "%d વર્ષ"
+    },
+    "months": [
+      "જાન્યુઆરી",
+      "ફેબ્રુઆરી",
+      "માર્ચ",
+      "એપ્રિલ",
+      "મે",
+      "જૂન",
+      "જુલાઈ",
+      "ઑગસ્ટ",
+      "સપ્ટેમ્બર",
+      "ઑક્ટ્બર",
+      "નવેમ્બર",
+      "ડિસેમ્બર"
+    ],
+    "monthsShort": [
+      "જાન્યુ.",
+      "ફેબ્રુ.",
+      "માર્ચ",
+      "એપ્રિ.",
+      "મે",
+      "જૂન",
+      "જુલા.",
+      "ઑગ.",
+      "સપ્ટે.",
+      "ઑક્ટ્.",
+      "નવે.",
+      "ડિસે."
+    ],
+    "week": {
+      "dow": 0,
+      "doy": 6
+    },
+    "weekdays": [
+      "રવિવાર",
+      "સોમવાર",
+      "મંગળવાર",
+      "બુધ્વાર",
+      "ગુરુવાર",
+      "શુક્રવાર",
+      "શનિવાર"
+    ],
+    "weekdaysMin": [
+      "ર",
+      "સો",
+      "મં",
+      "બુ",
+      "ગુ",
+      "શુ",
+      "શ"
+    ],
+    "weekdaysShort": [
+      "રવિ",
+      "સોમ",
+      "મંગળ",
+      "બુધ્",
+      "ગુરુ",
+      "શુક્ર",
+      "શનિ"
+    ],
+    "monthsParseExact": true,
+    "abbr": "gu"
+  },
   "delegation": {
     "authorisations": "અધિકૃતતા",
     "owner": "એકાઉન્ટની પરવાનગી આપવી",
@@ -2049,7 +2148,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,104 +2164,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameDay": "[આજ] LT",
-      "nextDay": "[કાલે] LT",
-      "nextWeek": "dddd, LT",
-      "lastDay": "[ગઇકાલે] LT",
-      "lastWeek": "[પાછલા] dddd, LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "A h:mm:ss વાગ્યે",
-      "LT": "A h:mm વાગ્યે",
-      "L": "DD/MM/YYYY",
-      "LL": "D MMMM YYYY",
-      "LLL": "D MMMM YYYY, A h:mm વાગ્યે",
-      "LLLL": "dddd, D MMMM YYYY, A h:mm વાગ્યે"
-    },
-    "invalidDate": "Invalid date",
-    "ordinal": "%d",
-    "relativeTime": {
-      "future": "%s મા",
-      "past": "%s પહેલા",
-      "s": "અમુક પળો",
-      "ss": "%d સેકંડ",
-      "m": "એક મિનિટ",
-      "mm": "%d મિનિટ",
-      "h": "એક કલાક",
-      "hh": "%d કલાક",
-      "d": "એક દિવસ",
-      "dd": "%d દિવસ",
-      "w": "a week",
-      "ww": "%d weeks",
-      "M": "એક મહિનો",
-      "MM": "%d મહિનો",
-      "y": "એક વર્ષ",
-      "yy": "%d વર્ષ"
-    },
-    "months": [
-      "જાન્યુઆરી",
-      "ફેબ્રુઆરી",
-      "માર્ચ",
-      "એપ્રિલ",
-      "મે",
-      "જૂન",
-      "જુલાઈ",
-      "ઑગસ્ટ",
-      "સપ્ટેમ્બર",
-      "ઑક્ટ્બર",
-      "નવેમ્બર",
-      "ડિસેમ્બર"
-    ],
-    "monthsShort": [
-      "જાન્યુ.",
-      "ફેબ્રુ.",
-      "માર્ચ",
-      "એપ્રિ.",
-      "મે",
-      "જૂન",
-      "જુલા.",
-      "ઑગ.",
-      "સપ્ટે.",
-      "ઑક્ટ્.",
-      "નવે.",
-      "ડિસે."
-    ],
-    "week": {
-      "dow": 0,
-      "doy": 6
-    },
-    "weekdays": [
-      "રવિવાર",
-      "સોમવાર",
-      "મંગળવાર",
-      "બુધ્વાર",
-      "ગુરુવાર",
-      "શુક્રવાર",
-      "શનિવાર"
-    ],
-    "weekdaysMin": [
-      "ર",
-      "સો",
-      "મં",
-      "બુ",
-      "ગુ",
-      "શુ",
-      "શ"
-    ],
-    "weekdaysShort": [
-      "રવિ",
-      "સોમ",
-      "મંગળ",
-      "બુધ્",
-      "ગુરુ",
-      "શુક્ર",
-      "શનિ"
-    ],
-    "monthsParseExact": true,
-    "abbr": "gu"
   }
 }

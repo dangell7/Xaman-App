@@ -1856,6 +1856,99 @@
     "existingButtonSupport": "Contatta il supporto",
     "existingButtonContinue": "Continua"
   },
+  "moment": {
+    "calendar": {
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD/MM/YYYY",
+      "LL": "D MMMM YYYY",
+      "LLL": "D MMMM YYYY HH:mm",
+      "LLLL": "dddd D MMMM YYYY HH:mm"
+    },
+    "invalidDate": "Invalid date",
+    "ordinal": "%dº",
+    "relativeTime": {
+      "future": "tra %s",
+      "past": "%s fa",
+      "s": "alcuni secondi",
+      "ss": "%d secondi",
+      "m": "un minuto",
+      "mm": "%d minuti",
+      "h": "un'ora",
+      "hh": "%d ore",
+      "d": "un giorno",
+      "dd": "%d giorni",
+      "w": "una settimana",
+      "ww": "%d settimane",
+      "M": "un mese",
+      "MM": "%d mesi",
+      "y": "un anno",
+      "yy": "%d anni"
+    },
+    "months": [
+      "gennaio",
+      "febbraio",
+      "marzo",
+      "aprile",
+      "maggio",
+      "giugno",
+      "luglio",
+      "agosto",
+      "settembre",
+      "ottobre",
+      "novembre",
+      "dicembre"
+    ],
+    "monthsShort": [
+      "gen",
+      "feb",
+      "mar",
+      "apr",
+      "mag",
+      "giu",
+      "lug",
+      "ago",
+      "set",
+      "ott",
+      "nov",
+      "dic"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "domenica",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato"
+    ],
+    "weekdaysMin": [
+      "do",
+      "lu",
+      "ma",
+      "me",
+      "gi",
+      "ve",
+      "sa"
+    ],
+    "weekdaysShort": [
+      "dom",
+      "lun",
+      "mar",
+      "mer",
+      "gio",
+      "ven",
+      "sab"
+    ],
+    "abbr": "it"
+  },
   "delegation": {
     "authorisations": "Autorizzazioni",
     "owner": "Autorizzazioni di concessione dell'account",
@@ -2049,7 +2142,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,98 +2158,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD/MM/YYYY",
-      "LL": "D MMMM YYYY",
-      "LLL": "D MMMM YYYY HH:mm",
-      "LLLL": "dddd D MMMM YYYY HH:mm"
-    },
-    "invalidDate": "Invalid date",
-    "ordinal": "%dº",
-    "relativeTime": {
-      "future": "tra %s",
-      "past": "%s fa",
-      "s": "alcuni secondi",
-      "ss": "%d secondi",
-      "m": "un minuto",
-      "mm": "%d minuti",
-      "h": "un'ora",
-      "hh": "%d ore",
-      "d": "un giorno",
-      "dd": "%d giorni",
-      "w": "una settimana",
-      "ww": "%d settimane",
-      "M": "un mese",
-      "MM": "%d mesi",
-      "y": "un anno",
-      "yy": "%d anni"
-    },
-    "months": [
-      "gennaio",
-      "febbraio",
-      "marzo",
-      "aprile",
-      "maggio",
-      "giugno",
-      "luglio",
-      "agosto",
-      "settembre",
-      "ottobre",
-      "novembre",
-      "dicembre"
-    ],
-    "monthsShort": [
-      "gen",
-      "feb",
-      "mar",
-      "apr",
-      "mag",
-      "giu",
-      "lug",
-      "ago",
-      "set",
-      "ott",
-      "nov",
-      "dic"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "domenica",
-      "lunedì",
-      "martedì",
-      "mercoledì",
-      "giovedì",
-      "venerdì",
-      "sabato"
-    ],
-    "weekdaysMin": [
-      "do",
-      "lu",
-      "ma",
-      "me",
-      "gi",
-      "ve",
-      "sa"
-    ],
-    "weekdaysShort": [
-      "dom",
-      "lun",
-      "mar",
-      "mer",
-      "gio",
-      "ven",
-      "sab"
-    ],
-    "abbr": "it"
   }
 }

@@ -1856,6 +1856,93 @@
     "existingButtonSupport": "Sazināties ar atbalstu",
     "existingButtonContinue": "Turpināt"
   },
+  "moment": {
+    "calendar": {
+      "sameDay": "[Šodien pulksten] LT",
+      "nextDay": "[Rīt pulksten] LT",
+      "nextWeek": "dddd [pulksten] LT",
+      "lastDay": "[Vakar pulksten] LT",
+      "lastWeek": "[Pagājušā] dddd [pulksten] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD.MM.YYYY.",
+      "LL": "YYYY. [gada] D. MMMM",
+      "LLL": "YYYY. [gada] D. MMMM, HH:mm",
+      "LLLL": "YYYY. [gada] D. MMMM, dddd, HH:mm"
+    },
+    "invalidDate": "Invalid date",
+    "ordinal": "%d.",
+    "relativeTime": {
+      "future": "pēc %s",
+      "past": "pirms %s",
+      "w": "a week",
+      "ww": "%d weeks"
+    },
+    "months": [
+      "janvāris",
+      "februāris",
+      "marts",
+      "aprīlis",
+      "maijs",
+      "jūnijs",
+      "jūlijs",
+      "augusts",
+      "septembris",
+      "oktobris",
+      "novembris",
+      "decembris"
+    ],
+    "monthsShort": [
+      "jan",
+      "feb",
+      "mar",
+      "apr",
+      "mai",
+      "jūn",
+      "jūl",
+      "aug",
+      "sep",
+      "okt",
+      "nov",
+      "dec"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 4
+    },
+    "weekdays": [
+      "svētdiena",
+      "pirmdiena",
+      "otrdiena",
+      "trešdiena",
+      "ceturtdiena",
+      "piektdiena",
+      "sestdiena"
+    ],
+    "weekdaysMin": [
+      "Sv",
+      "P",
+      "O",
+      "T",
+      "C",
+      "Pk",
+      "S"
+    ],
+    "weekdaysShort": [
+      "Sv",
+      "P",
+      "O",
+      "T",
+      "C",
+      "Pk",
+      "S"
+    ],
+    "weekdaysParseExact": true,
+    "abbr": "lv"
+  },
   "delegation": {
     "authorisations": "Pilnvaras",
     "owner": "Konta piešķiršanas atļaujas",
@@ -2049,7 +2136,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,92 +2152,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameDay": "[Šodien pulksten] LT",
-      "nextDay": "[Rīt pulksten] LT",
-      "nextWeek": "dddd [pulksten] LT",
-      "lastDay": "[Vakar pulksten] LT",
-      "lastWeek": "[Pagājušā] dddd [pulksten] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD.MM.YYYY.",
-      "LL": "YYYY. [gada] D. MMMM",
-      "LLL": "YYYY. [gada] D. MMMM, HH:mm",
-      "LLLL": "YYYY. [gada] D. MMMM, dddd, HH:mm"
-    },
-    "invalidDate": "Invalid date",
-    "ordinal": "%d.",
-    "relativeTime": {
-      "future": "pēc %s",
-      "past": "pirms %s",
-      "w": "a week",
-      "ww": "%d weeks"
-    },
-    "months": [
-      "janvāris",
-      "februāris",
-      "marts",
-      "aprīlis",
-      "maijs",
-      "jūnijs",
-      "jūlijs",
-      "augusts",
-      "septembris",
-      "oktobris",
-      "novembris",
-      "decembris"
-    ],
-    "monthsShort": [
-      "jan",
-      "feb",
-      "mar",
-      "apr",
-      "mai",
-      "jūn",
-      "jūl",
-      "aug",
-      "sep",
-      "okt",
-      "nov",
-      "dec"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 4
-    },
-    "weekdays": [
-      "svētdiena",
-      "pirmdiena",
-      "otrdiena",
-      "trešdiena",
-      "ceturtdiena",
-      "piektdiena",
-      "sestdiena"
-    ],
-    "weekdaysMin": [
-      "Sv",
-      "P",
-      "O",
-      "T",
-      "C",
-      "Pk",
-      "S"
-    ],
-    "weekdaysShort": [
-      "Sv",
-      "P",
-      "O",
-      "T",
-      "C",
-      "Pk",
-      "S"
-    ],
-    "weekdaysParseExact": true,
-    "abbr": "lv"
   }
 }

@@ -1856,6 +1856,103 @@
     "existingButtonSupport": "ஆதரவைத் தொடர்பு கொள்ளுங்கள்",
     "existingButtonContinue": "தொடரவும்"
   },
+  "moment": {
+    "calendar": {
+      "sameDay": "[இன்று] LT",
+      "nextDay": "[நாளை] LT",
+      "nextWeek": "dddd, LT",
+      "lastDay": "[நேற்று] LT",
+      "lastWeek": "[கடந்த வாரம்] dddd, LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD/MM/YYYY",
+      "LL": "D MMMM YYYY",
+      "LLL": "D MMMM YYYY, HH:mm",
+      "LLLL": "dddd, D MMMM YYYY, HH:mm"
+    },
+    "invalidDate": "Invalid date",
+    "relativeTime": {
+      "future": "%s இல்",
+      "past": "%s முன்",
+      "s": "ஒரு சில விநாடிகள்",
+      "ss": "%d விநாடிகள்",
+      "m": "ஒரு நிமிடம்",
+      "mm": "%d நிமிடங்கள்",
+      "h": "ஒரு மணி நேரம்",
+      "hh": "%d மணி நேரம்",
+      "d": "ஒரு நாள்",
+      "dd": "%d நாட்கள்",
+      "w": "a week",
+      "ww": "%d weeks",
+      "M": "ஒரு மாதம்",
+      "MM": "%d மாதங்கள்",
+      "y": "ஒரு வருடம்",
+      "yy": "%d ஆண்டுகள்"
+    },
+    "months": [
+      "ஜனவரி",
+      "பிப்ரவரி",
+      "மார்ச்",
+      "ஏப்ரல்",
+      "மே",
+      "ஜூன்",
+      "ஜூலை",
+      "ஆகஸ்ட்",
+      "செப்டெம்பர்",
+      "அக்டோபர்",
+      "நவம்பர்",
+      "டிசம்பர்"
+    ],
+    "monthsShort": [
+      "ஜனவரி",
+      "பிப்ரவரி",
+      "மார்ச்",
+      "ஏப்ரல்",
+      "மே",
+      "ஜூன்",
+      "ஜூலை",
+      "ஆகஸ்ட்",
+      "செப்டெம்பர்",
+      "அக்டோபர்",
+      "நவம்பர்",
+      "டிசம்பர்"
+    ],
+    "week": {
+      "dow": 0,
+      "doy": 6
+    },
+    "weekdays": [
+      "ஞாயிற்றுக்கிழமை",
+      "திங்கட்கிழமை",
+      "செவ்வாய்கிழமை",
+      "புதன்கிழமை",
+      "வியாழக்கிழமை",
+      "வெள்ளிக்கிழமை",
+      "சனிக்கிழமை"
+    ],
+    "weekdaysMin": [
+      "ஞா",
+      "தி",
+      "செ",
+      "பு",
+      "வி",
+      "வெ",
+      "ச"
+    ],
+    "weekdaysShort": [
+      "ஞாயிறு",
+      "திங்கள்",
+      "செவ்வாய்",
+      "புதன்",
+      "வியாழன்",
+      "வெள்ளி",
+      "சனி"
+    ],
+    "abbr": "ta"
+  },
   "delegation": {
     "authorisations": "அங்கீகாரங்கள்",
     "owner": "கணக்கு வழங்கும் அனுமதிகள்",
@@ -2049,7 +2146,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,102 +2162,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameDay": "[இன்று] LT",
-      "nextDay": "[நாளை] LT",
-      "nextWeek": "dddd, LT",
-      "lastDay": "[நேற்று] LT",
-      "lastWeek": "[கடந்த வாரம்] dddd, LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD/MM/YYYY",
-      "LL": "D MMMM YYYY",
-      "LLL": "D MMMM YYYY, HH:mm",
-      "LLLL": "dddd, D MMMM YYYY, HH:mm"
-    },
-    "invalidDate": "Invalid date",
-    "relativeTime": {
-      "future": "%s இல்",
-      "past": "%s முன்",
-      "s": "ஒரு சில விநாடிகள்",
-      "ss": "%d விநாடிகள்",
-      "m": "ஒரு நிமிடம்",
-      "mm": "%d நிமிடங்கள்",
-      "h": "ஒரு மணி நேரம்",
-      "hh": "%d மணி நேரம்",
-      "d": "ஒரு நாள்",
-      "dd": "%d நாட்கள்",
-      "w": "a week",
-      "ww": "%d weeks",
-      "M": "ஒரு மாதம்",
-      "MM": "%d மாதங்கள்",
-      "y": "ஒரு வருடம்",
-      "yy": "%d ஆண்டுகள்"
-    },
-    "months": [
-      "ஜனவரி",
-      "பிப்ரவரி",
-      "மார்ச்",
-      "ஏப்ரல்",
-      "மே",
-      "ஜூன்",
-      "ஜூலை",
-      "ஆகஸ்ட்",
-      "செப்டெம்பர்",
-      "அக்டோபர்",
-      "நவம்பர்",
-      "டிசம்பர்"
-    ],
-    "monthsShort": [
-      "ஜனவரி",
-      "பிப்ரவரி",
-      "மார்ச்",
-      "ஏப்ரல்",
-      "மே",
-      "ஜூன்",
-      "ஜூலை",
-      "ஆகஸ்ட்",
-      "செப்டெம்பர்",
-      "அக்டோபர்",
-      "நவம்பர்",
-      "டிசம்பர்"
-    ],
-    "week": {
-      "dow": 0,
-      "doy": 6
-    },
-    "weekdays": [
-      "ஞாயிற்றுக்கிழமை",
-      "திங்கட்கிழமை",
-      "செவ்வாய்கிழமை",
-      "புதன்கிழமை",
-      "வியாழக்கிழமை",
-      "வெள்ளிக்கிழமை",
-      "சனிக்கிழமை"
-    ],
-    "weekdaysMin": [
-      "ஞா",
-      "தி",
-      "செ",
-      "பு",
-      "வி",
-      "வெ",
-      "ச"
-    ],
-    "weekdaysShort": [
-      "ஞாயிறு",
-      "திங்கள்",
-      "செவ்வாய்",
-      "புதன்",
-      "வியாழன்",
-      "வெள்ளி",
-      "சனி"
-    ],
-    "abbr": "ta"
   }
 }

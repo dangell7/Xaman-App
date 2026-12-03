@@ -1856,6 +1856,96 @@
     "existingButtonSupport": "Контактирајте подршку",
     "existingButtonContinue": "Настави"
   },
+  "moment": {
+    "calendar": {
+      "sameDay": "[danas u] LT",
+      "nextDay": "[sutra u] LT",
+      "lastDay": "[juče u] LT",
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "H:mm:ss",
+      "LT": "H:mm",
+      "L": "D. M. YYYY.",
+      "LL": "D. MMMM YYYY.",
+      "LLL": "D. MMMM YYYY. H:mm",
+      "LLLL": "dddd, D. MMMM YYYY. H:mm"
+    },
+    "invalidDate": "Invalid date",
+    "ordinal": "%d.",
+    "relativeTime": {
+      "future": "za %s",
+      "past": "pre %s",
+      "s": "nekoliko sekundi",
+      "d": "dan",
+      "w": "a week",
+      "ww": "%d weeks",
+      "M": "mesec",
+      "y": "godinu"
+    },
+    "months": [
+      "januar",
+      "februar",
+      "mart",
+      "april",
+      "maj",
+      "jun",
+      "jul",
+      "avgust",
+      "septembar",
+      "oktobar",
+      "novembar",
+      "decembar"
+    ],
+    "monthsShort": [
+      "jan.",
+      "feb.",
+      "mar.",
+      "apr.",
+      "maj",
+      "jun",
+      "jul",
+      "avg.",
+      "sep.",
+      "okt.",
+      "nov.",
+      "dec."
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 7
+    },
+    "weekdays": [
+      "nedelja",
+      "ponedeljak",
+      "utorak",
+      "sreda",
+      "četvrtak",
+      "petak",
+      "subota"
+    ],
+    "weekdaysMin": [
+      "ne",
+      "po",
+      "ut",
+      "sr",
+      "če",
+      "pe",
+      "su"
+    ],
+    "weekdaysShort": [
+      "ned.",
+      "pon.",
+      "uto.",
+      "sre.",
+      "čet.",
+      "pet.",
+      "sub."
+    ],
+    "monthsParseExact": true,
+    "weekdaysParseExact": true,
+    "abbr": "sr"
+  },
   "delegation": {
     "authorisations": "Овлашћења",
     "owner": "Рачун даје дозволе",
@@ -2049,7 +2139,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,95 +2155,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameDay": "[danas u] LT",
-      "nextDay": "[sutra u] LT",
-      "lastDay": "[juče u] LT",
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "H:mm:ss",
-      "LT": "H:mm",
-      "L": "D. M. YYYY.",
-      "LL": "D. MMMM YYYY.",
-      "LLL": "D. MMMM YYYY. H:mm",
-      "LLLL": "dddd, D. MMMM YYYY. H:mm"
-    },
-    "invalidDate": "Invalid date",
-    "ordinal": "%d.",
-    "relativeTime": {
-      "future": "za %s",
-      "past": "pre %s",
-      "s": "nekoliko sekundi",
-      "d": "dan",
-      "w": "a week",
-      "ww": "%d weeks",
-      "M": "mesec",
-      "y": "godinu"
-    },
-    "months": [
-      "januar",
-      "februar",
-      "mart",
-      "april",
-      "maj",
-      "jun",
-      "jul",
-      "avgust",
-      "septembar",
-      "oktobar",
-      "novembar",
-      "decembar"
-    ],
-    "monthsShort": [
-      "jan.",
-      "feb.",
-      "mar.",
-      "apr.",
-      "maj",
-      "jun",
-      "jul",
-      "avg.",
-      "sep.",
-      "okt.",
-      "nov.",
-      "dec."
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 7
-    },
-    "weekdays": [
-      "nedelja",
-      "ponedeljak",
-      "utorak",
-      "sreda",
-      "četvrtak",
-      "petak",
-      "subota"
-    ],
-    "weekdaysMin": [
-      "ne",
-      "po",
-      "ut",
-      "sr",
-      "če",
-      "pe",
-      "su"
-    ],
-    "weekdaysShort": [
-      "ned.",
-      "pon.",
-      "uto.",
-      "sre.",
-      "čet.",
-      "pet.",
-      "sub."
-    ],
-    "monthsParseExact": true,
-    "weekdaysParseExact": true,
-    "abbr": "sr"
   }
 }

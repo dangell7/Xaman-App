@@ -1856,6 +1856,98 @@
     "existingButtonSupport": "Зв'язатися з підтримкою",
     "existingButtonContinue": "Продовжити"
   },
+  "moment": {
+    "calendar": {
+      "sameElse": "L"
+    },
+    "longDateFormat": {
+      "LTS": "HH:mm:ss",
+      "LT": "HH:mm",
+      "L": "DD.MM.YYYY",
+      "LL": "D MMMM YYYY р.",
+      "LLL": "D MMMM YYYY р., HH:mm",
+      "LLLL": "dddd, D MMMM YYYY р., HH:mm"
+    },
+    "invalidDate": "Invalid date",
+    "relativeTime": {
+      "future": "за %s",
+      "past": "%s тому",
+      "s": "декілька секунд",
+      "h": "годину",
+      "d": "день",
+      "w": "a week",
+      "ww": "%d weeks",
+      "M": "місяць",
+      "y": "рік"
+    },
+    "months": {
+      "format": [
+        "січня",
+        "лютого",
+        "березня",
+        "квітня",
+        "травня",
+        "червня",
+        "липня",
+        "серпня",
+        "вересня",
+        "жовтня",
+        "листопада",
+        "грудня"
+      ],
+      "standalone": [
+        "січень",
+        "лютий",
+        "березень",
+        "квітень",
+        "травень",
+        "червень",
+        "липень",
+        "серпень",
+        "вересень",
+        "жовтень",
+        "листопад",
+        "грудень"
+      ]
+    },
+    "monthsShort": [
+      "січ",
+      "лют",
+      "бер",
+      "квіт",
+      "трав",
+      "черв",
+      "лип",
+      "серп",
+      "вер",
+      "жовт",
+      "лист",
+      "груд"
+    ],
+    "week": {
+      "dow": 1,
+      "doy": 7
+    },
+    "weekdaysMin": [
+      "нд",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "weekdaysShort": [
+      "нд",
+      "пн",
+      "вт",
+      "ср",
+      "чт",
+      "пт",
+      "сб"
+    ],
+    "abbr": "uk"
+  },
   "delegation": {
     "authorisations": "Авторизації",
     "owner": "Надання дозволів для облікового запису",
@@ -2049,7 +2141,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2065,97 +2157,5 @@
     "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
     "rotated": "The account moved to a new one-time key.",
     "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
-  },
-  "moment": {
-    "calendar": {
-      "sameElse": "L"
-    },
-    "longDateFormat": {
-      "LTS": "HH:mm:ss",
-      "LT": "HH:mm",
-      "L": "DD.MM.YYYY",
-      "LL": "D MMMM YYYY р.",
-      "LLL": "D MMMM YYYY р., HH:mm",
-      "LLLL": "dddd, D MMMM YYYY р., HH:mm"
-    },
-    "invalidDate": "Invalid date",
-    "relativeTime": {
-      "future": "за %s",
-      "past": "%s тому",
-      "s": "декілька секунд",
-      "h": "годину",
-      "d": "день",
-      "w": "a week",
-      "ww": "%d weeks",
-      "M": "місяць",
-      "y": "рік"
-    },
-    "months": {
-      "format": [
-        "січня",
-        "лютого",
-        "березня",
-        "квітня",
-        "травня",
-        "червня",
-        "липня",
-        "серпня",
-        "вересня",
-        "жовтня",
-        "листопада",
-        "грудня"
-      ],
-      "standalone": [
-        "січень",
-        "лютий",
-        "березень",
-        "квітень",
-        "травень",
-        "червень",
-        "липень",
-        "серпень",
-        "вересень",
-        "жовтень",
-        "листопад",
-        "грудень"
-      ]
-    },
-    "monthsShort": [
-      "січ",
-      "лют",
-      "бер",
-      "квіт",
-      "трав",
-      "черв",
-      "лип",
-      "серп",
-      "вер",
-      "жовт",
-      "лист",
-      "груд"
-    ],
-    "week": {
-      "dow": 1,
-      "doy": 7
-    },
-    "weekdaysMin": [
-      "нд",
-      "пн",
-      "вт",
-      "ср",
-      "чт",
-      "пт",
-      "сб"
-    ],
-    "weekdaysShort": [
-      "нд",
-      "пн",
-      "вт",
-      "ср",
-      "чт",
-      "пт",
-      "сб"
-    ],
-    "abbr": "uk"
   }
 }
