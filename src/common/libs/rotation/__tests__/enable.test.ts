@@ -133,6 +133,18 @@ describe('enableKeyRotation', () => {
         expect(result.rekeyHash).toBeUndefined();
     });
 
+    it('recovers an account that already rotates: stores the entropy and submits nothing', async () => {
+        const fresh = setup();
+        await enableKeyRotation({ address: fresh.address, type: 'Regular' }, fresh.derived, fresh.deps);
+        const { deps, calls, stored } = fresh;
+        calls.length = 0;
+        const result = await enableKeyRotation({ address: fresh.address, type: 'Regular' }, fresh.derived, deps);
+        expect(calls).toEqual(['store']);
+        expect(stored()).toBe(entropyFromFamilySeed(fresh.derived.secret.familySeed!).toString('hex'));
+        expect(result.keyIndex).toBe(40);
+        expect(result.disableHash).toBe('');
+    });
+
     it('stops when the SetRegularKey does not validate, before touching the master', async () => {
         const { derived, address, deps, calls } = setup({ failOn: 'SetRegularKey' });
         await expect(enableKeyRotation({ address, type: 'Regular' }, derived, deps)).rejects.toThrow('rekey-failed');

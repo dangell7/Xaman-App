@@ -38,6 +38,7 @@ export const createRotationSecrets = ({ vault }: Dependencies) => {
 
         if (await vault.exist(name)) {
             if ((await vault.open(name, encryptionKey)) === data) {
+                known.add(publicKey);
                 return;
             }
             await vault.purge(name);

@@ -69,7 +69,7 @@ export interface SignMixinType {
     sign(
         account: AccountModel,
         multiSign?: boolean,
-        options?: { onEncryptionKey?: (encryptionKey: string) => Promise<void> },
+        options?: { onEncryptionKey?: (encryptionKey: string) => Promise<void>; keyRotationRefusal?: string },
     ): Promise<string>;
     verify(): Promise<VerifyResultType>;
     submit(): Promise<SubmitResultType>;

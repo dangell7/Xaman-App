@@ -2049,7 +2049,7 @@
     "enterSecret": "Enter the secret numbers (8 rows of 6 digits) or the family seed of this account",
     "enable": "Turn on key rotation",
     "enabled": "Key rotation is on. Your next transaction is signed with a one-time key.",
-    "signedAsBatch": "Signed as a Batch that rotates your key",
+    "signedAsBatch": "Signed as a Batch that rotates your key. The fee paid is 4 times the fee shown.",
     "errors": {
       "unsupported-account": "Key rotation needs an account created from secret numbers or a family seed. Tangem cards and accounts from a mnemonic are not supported.",
       "secret-mismatch": "These secret numbers belong to another account.",
@@ -2059,6 +2059,11 @@
       "master-disabled": "The master key of this account is already disabled.",
       "rekey-failed": "Setting the first one-time key did not succeed. Nothing else was changed.",
       "disable-failed": "The first one-time key is set, but disabling the master key did not succeed. Your master key still works. Try again to finish."
-    }
+    },
+    "signOnlyRefused": "A sign-only request cannot be signed by an account with key rotation: it would reveal the key without rotating it.",
+    "rotateNow": "Rotate key now",
+    "rotateNowExplain": "Sends one transaction that moves this account to a new one-time key, for 1 times the network fee.",
+    "rotated": "The account moved to a new one-time key.",
+    "alreadyOn": "Key rotation is on for this account. Its secret is now stored on this device, so it can sign again."
   }
 }

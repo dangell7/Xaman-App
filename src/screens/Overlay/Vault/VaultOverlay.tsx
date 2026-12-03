@@ -462,6 +462,14 @@ class VaultOverlay extends Component<Props, State> {
         if (Number(transaction?.ServiceFee || 0) > 0) {
             throw new Error('A request with a service fee cannot be signed with key rotation yet');
         }
+        // a SignIn or other pseudo transaction, or a sign-only request, would reveal the live key
+        // without rotating it
+        if (transaction.InstanceType === InstanceTypes.PseudoTransaction) {
+            throw new Error('This request cannot be signed with key rotation: it would reveal the key without rotating it');
+        }
+        if (this.props.keyRotationRefusal) {
+            throw new Error(this.props.keyRotationRefusal);
+        }
 
         transaction.assertSigningContext();
         transaction.assertSigningFields();

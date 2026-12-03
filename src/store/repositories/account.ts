@@ -286,7 +286,11 @@ class AccountRepository extends BaseRepository<AccountModel> {
                 }
 
                 // and the rotation entropy, which can derive every future signing key
-                await rotationSecrets.discard(account.publicKey);
+                try {
+                    await rotationSecrets.discard(account.publicKey);
+                } catch {
+                    // the private key is gone already; the entry is checked again at the next start
+                }
 
                 // set the access level to Readonly
                 await this.update({
@@ -316,7 +320,11 @@ class AccountRepository extends BaseRepository<AccountModel> {
 
         // remove the rotation entropy of a key rotation account
         if (account.publicKey) {
-            await rotationSecrets.discard(account.publicKey);
+            try {
+                await rotationSecrets.discard(account.publicKey);
+            } catch {
+                // removal goes on; the entry is checked again at the next start
+            }
         }
 
         // remove the secret numbers of a degen account that was not backed up. The entry is registered
