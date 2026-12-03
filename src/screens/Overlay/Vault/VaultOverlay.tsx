@@ -50,6 +50,9 @@ import { AuthMethods, Props, SignOptions, State, Steps } from './types';
 import { computeBinaryTransactionHash } from 'xrpl-accountlib/dist/utils';
 import { batchJsonForSigning } from '@common/libs/ledger/utils/batchSigners';
 import { completeRawMultiSign, prepareRawMultiSign } from '@common/libs/ledger/utils/rawMultiSign';
+import rotationSecrets from '@common/libs/rotationSecrets';
+import { signWithRotation } from '@common/libs/rotation/sign';
+import { rotationLedgerDependencies } from '@common/libs/rotation/ledger';
 
 /* Component ==================================================================== */
 class VaultOverlay extends Component<Props, State> {
@@ -329,6 +332,16 @@ class VaultOverlay extends Component<Props, State> {
                 return;
             }
 
+            // Key rotation (issue #293): the master is disabled and every transaction is a Batch
+            // signed by a one-time key derived from the account's stored entropy
+            if (preferredSigner.address === account.address && account.flags?.disableMasterKey) {
+                const entropy = await rotationSecrets.read(account.publicKey, encryptionKey);
+                if (entropy) {
+                    await this.signWithRotationKey(method, entropy);
+                    return;
+                }
+            }
+
             // get signer instance from private key
             let signerInstance = AccountLib.derive.privatekey(privateKey);
             // check if multi sign then add sign as
@@ -430,6 +443,50 @@ class VaultOverlay extends Component<Props, State> {
                 isSigning: false,
             });
         }
+    };
+
+    private signWithRotationKey = async (method: AuthMethods, entropy: Buffer) => {
+        const { account, transaction, multiSign } = this.props;
+
+        if (multiSign) {
+            throw new Error('A multi-sign transaction cannot be signed with key rotation');
+        }
+        if (transaction.isBatchCoSigner(account.address)) {
+            throw new Error('A Batch cannot be signed with key rotation: a Batch cannot hold a Batch');
+        }
+        if (Number(transaction?.ServiceFee || 0) > 0) {
+            throw new Error('A request with a service fee cannot be signed with key rotation yet');
+        }
+
+        transaction.assertSigningContext();
+        transaction.assertSigningFields();
+
+        const signed = await signWithRotation(
+            {
+                entropy,
+                networkId: NetworkService.getNetworkId(),
+                masterAddress: account.address,
+                userTx: transaction.JsonForSigning,
+                fee: String(transaction.JsonForSigning.Fee),
+                definitions: transaction.SigningDefinitions,
+            },
+            rotationLedgerDependencies(),
+        );
+
+        LoggerService.logEvent(LogEvents.SigningRoutingInformation, {
+            transactionType: transaction.Type,
+            preferredSigner: account.address,
+            flow: 'KEY_ROTATION',
+            inNeedOfMultipleSigners: 'false',
+        });
+
+        // id: the user's inner transaction, so verify and the result screen follow it
+        this.onSign({
+            id: signed.id,
+            signedTransaction: signed.signedTransaction,
+            signerPubKey: signed.signerPubKey,
+            signMethod: method,
+        } as SignedObjectType);
     };
 
     private signWithTangemCard = async (options: SignOptions) => {

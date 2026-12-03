@@ -65,3 +65,21 @@ describe('rotation secrets', () => {
         await secrets.discard(PUBLIC_KEY);
     });
 });
+
+describe('rotation secrets cache', () => {
+    it('knows an account after store and load, and forgets it on discard', async () => {
+        const { blobs, vault } = setup();
+        const secrets = createRotationSecrets({ vault });
+        expect(secrets.isKnown(PUBLIC_KEY)).toBe(false);
+        await secrets.store(PUBLIC_KEY, ENTROPY, 'account-key');
+        expect(secrets.isKnown(PUBLIC_KEY)).toBe(true);
+        await secrets.discard(PUBLIC_KEY);
+        expect(secrets.isKnown(PUBLIC_KEY)).toBe(false);
+
+        blobs.set(rotationVaultName('03OTHER'), { data: ENTROPY, key: 'k' });
+        const fresh = createRotationSecrets({ vault });
+        await fresh.load(['03OTHER', PUBLIC_KEY]);
+        expect(fresh.isKnown('03OTHER')).toBe(true);
+        expect(fresh.isKnown(PUBLIC_KEY)).toBe(false);
+    });
+});

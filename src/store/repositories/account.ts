@@ -215,7 +215,15 @@ class AccountRepository extends BaseRepository<AccountModel> {
                 address: account.regularKey,
                 accessLevel: AccessLevels.Full,
             }).isEmpty();
-            if (masterAvailable || regularKeyImported) {
+            // Key rotation (issue #293): the master is disabled and the app derives the regular key from
+            // the account's stored entropy. Checked against the ledger again when signing.
+            const rotating =
+                account.accessLevel === AccessLevels.Full &&
+                account.type !== AccountTypes.Tangem &&
+                !!account.flags?.disableMasterKey &&
+                !!account.regularKey &&
+                rotationSecrets.isKnown(account.publicKey);
+            if (masterAvailable || regularKeyImported || rotating) {
                 availableAccounts.push(account);
             }
         });

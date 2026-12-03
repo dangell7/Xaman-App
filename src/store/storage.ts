@@ -13,6 +13,7 @@ import LoggerService, { LoggerInstance } from '@services/LoggerService';
 import Vault from '@common/libs/vault';
 import { recoverPasscodeChange } from '@common/libs/passcodeChange';
 import { migrateDegenSecrets } from '@common/libs/degenSecrets';
+import rotationSecrets from '@common/libs/rotationSecrets';
 
 import { AppConfig } from '@common/constants';
 /* Module ==================================================================== */
@@ -68,6 +69,13 @@ export default class Storage {
 
                 // Move degen secret numbers kept in plaintext by older versions into the vault (never throws).
                 await migrateDegenSecrets();
+
+                // Which accounts keep key rotation entropy (Xaman issue #293), for the signable accounts list.
+                // eslint-disable-next-line global-require
+                const { AccountRepository } = require('./repositories');
+                await rotationSecrets.load(
+                    (Array.from(AccountRepository.findAll()) as Array<{ publicKey: string }>).map((account) => account.publicKey),
+                );
 
                 resolve();
             } catch (e) {

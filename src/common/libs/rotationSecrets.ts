@@ -19,6 +19,10 @@ type Dependencies = {
 const ENTROPY_HEX = /^[0-9a-f]{32}$/i;
 
 export const createRotationSecrets = ({ vault }: Dependencies) => {
+    // Public keys with a rotation entry. A cache for synchronous checks (the signable accounts list);
+    // the vault entry and the ledger stay the source of truth when signing.
+    const known = new Set<string>();
+
     /**
      * Keep the entropy, verified by reading it back. An identical entry is kept.
      */
@@ -42,6 +46,7 @@ export const createRotationSecrets = ({ vault }: Dependencies) => {
         if ((await vault.open(name, encryptionKey)) !== data) {
             throw new Error('Unable to verify the rotation vault');
         }
+        known.add(publicKey);
     };
 
     /**
@@ -73,9 +78,25 @@ export const createRotationSecrets = ({ vault }: Dependencies) => {
         if (await vault.exist(name)) {
             await vault.purge(name);
         }
+        known.delete(publicKey);
     };
 
-    return { store, read, vaultNames, discard };
+    /** Fill the cache from the vault, at startup (never throws). */
+    const load = async (publicKeys: string[]): Promise<void> => {
+        for (const publicKey of publicKeys) {
+            try {
+                if (publicKey && (await vault.exist(rotationVaultName(publicKey)))) {
+                    known.add(publicKey);
+                }
+            } catch {
+                // the account then signs as before; rotation is checked again when signing
+            }
+        }
+    };
+
+    const isKnown = (publicKey?: string): boolean => !!publicKey && known.has(publicKey);
+
+    return { store, read, vaultNames, discard, load, isKnown };
 };
 
 const rotationSecrets = createRotationSecrets({ vault: Vault });
