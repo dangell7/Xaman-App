@@ -80,19 +80,34 @@ export interface MigrationOptions {
     firstKeyAddress: string;
 }
 
-export const buildMigration = (o: MigrationOptions): [TxJson, TxJson] => {
-    const common = { Account: o.account, Fee: o.fee, LastLedgerSequence: o.lastLedgerSequence };
-    return [
-        withNetworkId(
-            { TransactionType: 'SetRegularKey', ...common, RegularKey: o.firstKeyAddress, Sequence: o.sequence },
-            o.networkId,
-        ),
-        withNetworkId(
-            { TransactionType: 'AccountSet', ...common, SetFlag: ASF_DISABLE_MASTER, Sequence: o.sequence + 1 },
-            o.networkId,
-        ),
-    ];
-};
+/** AccountSet asfDisableMaster at `sequence`, to be signed by the master key. */
+export const buildDisableMaster = (o: Omit<MigrationOptions, 'firstKeyAddress'>): TxJson =>
+    withNetworkId(
+        {
+            TransactionType: 'AccountSet',
+            Account: o.account,
+            Fee: o.fee,
+            LastLedgerSequence: o.lastLedgerSequence,
+            SetFlag: ASF_DISABLE_MASTER,
+            Sequence: o.sequence,
+        },
+        o.networkId,
+    );
+
+export const buildMigration = (o: MigrationOptions): [TxJson, TxJson] => [
+    withNetworkId(
+        {
+            TransactionType: 'SetRegularKey',
+            Account: o.account,
+            Fee: o.fee,
+            LastLedgerSequence: o.lastLedgerSequence,
+            RegularKey: o.firstKeyAddress,
+            Sequence: o.sequence,
+        },
+        o.networkId,
+    ),
+    buildDisableMaster({ ...o, sequence: o.sequence + 1 }),
+];
 
 export interface RotationBatchOptions {
     account: string;
