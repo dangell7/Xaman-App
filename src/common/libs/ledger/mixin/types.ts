@@ -66,7 +66,11 @@ export interface SignMixinType {
     setServiceFeeSubmitCondition(condition?: ServiceFeeSubmitCondition): void;
     prepare(account: AccountModel): Promise<void>;
     populateFields(options?: { lastLedgerOffset?: number }): void;
-    sign(account: AccountModel, multiSign?: boolean): Promise<string>;
+    sign(
+        account: AccountModel,
+        multiSign?: boolean,
+        options?: { onEncryptionKey?: (encryptionKey: string) => Promise<void>; keyRotationRefusal?: string },
+    ): Promise<string>;
     verify(): Promise<VerifyResultType>;
     submit(): Promise<SubmitResultType>;
     abort(): void;

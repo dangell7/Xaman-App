@@ -55,6 +55,11 @@ import { StepsContext } from './Context';
 
 import NetworkService from '@services/NetworkService';
 
+import rotationSecrets from '@common/libs/rotationSecrets';
+import { recognizeRotatingImport } from '@common/libs/rotation/importRotation';
+import { rotationLedgerDependencies } from '@common/libs/rotation/ledger';
+import { DerivedSecret } from '@common/libs/rotation/enable';
+
 /* types ==================================================================== */
 import { ImportSteps, Props, SecretTypes, State } from './types';
 import { shouldFinishTangemUpgrade, stateForSecretType } from './tangemUpgradeReset';
@@ -663,6 +668,16 @@ class AccountImportView extends Component<Props, State> {
                     importedAccount!.keypair.privateKey!,
                     encryptionKey,
                 );
+
+                // Key rotation (issue #293): an account that already rotates keeps its entropy, so the
+                // app can derive its live key and sign for it again
+                const rotationKey = encryptionKey ?? '';
+                const rotationPublicKey = createdAccount.publicKey;
+                await recognizeRotatingImport(importedAccount as unknown as DerivedSecret, {
+                    networkId: () => NetworkService.getNetworkId(),
+                    accountRoot: rotationLedgerDependencies().accountRoot,
+                    storeEntropy: (entropyHex) => rotationSecrets.store(rotationPublicKey, entropyHex, rotationKey),
+                });
             } else {
                 // import account as readonly or tangem card
                 createdAccount = await AccountRepository.add(account);

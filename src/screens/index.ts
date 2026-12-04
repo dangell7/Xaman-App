@@ -18,6 +18,7 @@ import AccountGenerate from './Account/Add/Generate';
 import AccountList from './Account/List';
 import AccountEdit from './Account/Edit';
 import AccountChangePassphrase from './Account/Edit/ChangePassphrase';
+import AccountKeyRotation from './Account/Edit/KeyRotation';
 import AccountChangeTangemSecurity from './Account/Edit/ChangeTangemSecurity';
 import AccountBackupTangemCard from './Account/Edit/BackupTangemCard';
 import AccountIdentifyTangemCard from './Account/Edit/IdentifyTangemCard';
@@ -116,6 +117,7 @@ export {
     AccountList,
     AccountEdit,
     AccountChangePassphrase,
+    AccountKeyRotation,
     AccountChangeTangemSecurity,
     AccountIdentifyTangemCard,
     AccountBackupTangemCard,

@@ -1,6 +1,7 @@
 import AccountRepository from '../../repositories/account';
 import { AccessLevels, AccountTypes, EncryptionLevels } from '@store/types';
 import { AccountModel } from '@store/models';
+import rotationSecrets from '@common/libs/rotationSecrets';
 
 const account = (changes: Record<string, unknown> = {}) => ({
     address: 'rOwner', accessLevel: AccessLevels.Full, balance: 10, hidden: false,
@@ -72,4 +73,17 @@ it('lists signable accounts in the order of the Accounts list, keeping ties in p
         'rSecond',
         'rThird',
     ]);
+});
+
+it.each([
+    ['rotation entropy, master disabled, regular key not imported', AccountTypes.Regular, true, true, true],
+    ['no rotation entropy', AccountTypes.Regular, false, true, false],
+    ['rotation entropy but master enabled is signable through the master', AccountTypes.Regular, true, false, true],
+    ['a Tangem card never rotates', AccountTypes.Tangem, true, true, false],
+])('key rotation: %s', (_label, type, known, disabled, expected) => {
+    const item = account({ type, regularKey: 'rRotationKey', publicKey: '03PUB', flags: { disableMasterKey: disabled } });
+    jest.spyOn(AccountRepository, 'findAll').mockReturnValue([item] as any);
+    jest.spyOn(AccountRepository, 'query').mockReturnValue({ isEmpty: () => true } as any);
+    jest.spyOn(rotationSecrets, 'isKnown').mockReturnValue(known);
+    expect(AccountRepository.isSignable(item)).toBe(expected);
 });

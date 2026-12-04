@@ -49,6 +49,7 @@ import ExtraFields from './ExtraFields';
 import RemitCostsCaution from './RemitCostsCaution';
 import { Remit } from '@common/libs/ledger/transactions';
 import { AmountInputEditingContext } from '@components/General/AmountInput/EditingContext';
+import rotationSecrets from '@common/libs/rotationSecrets';
 
 import { StepsContext } from '../../Context';
 /* types ==================================================================== */
@@ -645,6 +646,16 @@ class ReviewStep extends Component<Props, State> {
                                                             : 2
                                                     } data={transaction.JsonForSigning} />
                                             </View>
+                                        )}
+
+                                        {/* key rotation (issue #293): this is sent as a Batch that rotates the key */}
+                                        {!!source?.flags?.disableMasterKey &&
+                                            rotationSecrets.isKnown(source?.publicKey) && (
+                                            <InfoMessage
+                                                type="info"
+                                                label={Localize.t('keyRotation.signedAsBatch')}
+                                                containerStyle={AppStyles.marginBottomSml}
+                                            />
                                         )}
 
                                         {/* transaction details */}

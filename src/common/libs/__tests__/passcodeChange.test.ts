@@ -186,3 +186,14 @@ it('retains recovery copies until every primary is restored, then removes all re
     }
     expect(blobs.has(PASSCODE_CHANGE_JOURNAL)).toBe(false);
 });
+
+describe('passcode change with rotation entropy', () => {
+    it('re-keys every name the async names() returns, the rotation entries included', async () => {
+        const { blobs, deps, vault } = setup();
+        blobs.set('A_ROTATION', { data: 'entropy-A', key: 'old' });
+        const service = createPasscodeChange({ ...deps, names: async () => ['A', 'A_ROTATION', 'B'] });
+        await service.change('123456');
+        expect(vault.reKeyBatch).toHaveBeenCalledWith(['A', 'A_ROTATION', 'B'], 'old', 'new');
+        expect(blobs.get('A_ROTATION')).toEqual({ data: 'entropy-A', key: 'new' });
+    });
+});

@@ -2,6 +2,7 @@ import Realm from 'realm';
 import { flatMap, has, filter, find, sortBy } from 'lodash';
 
 import Vault from '@common/libs/vault';
+import rotationSecrets from '@common/libs/rotationSecrets';
 import { degenVaultName } from '@common/utils/degenSecret';
 import { accountDetailsId } from '@common/helpers/accountNetwork';
 
@@ -214,7 +215,15 @@ class AccountRepository extends BaseRepository<AccountModel> {
                 address: account.regularKey,
                 accessLevel: AccessLevels.Full,
             }).isEmpty();
-            if (masterAvailable || regularKeyImported) {
+            // Key rotation (issue #293): the master is disabled and the app derives the regular key from
+            // the account's stored entropy. Checked against the ledger again when signing.
+            const rotating =
+                account.accessLevel === AccessLevels.Full &&
+                account.type !== AccountTypes.Tangem &&
+                !!account.flags?.disableMasterKey &&
+                !!account.regularKey &&
+                rotationSecrets.isKnown(account.publicKey);
+            if (masterAvailable || regularKeyImported || rotating) {
                 availableAccounts.push(account);
             }
         });
@@ -276,6 +285,13 @@ class AccountRepository extends BaseRepository<AccountModel> {
                     await Vault.purge(account.publicKey);
                 }
 
+                // and the rotation entropy, which can derive every future signing key
+                try {
+                    await rotationSecrets.discard(account.publicKey);
+                } catch {
+                    // the private key is gone already; the entry is checked again at the next start
+                }
+
                 // set the access level to Readonly
                 await this.update({
                     address: account.address,
@@ -300,6 +316,15 @@ class AccountRepository extends BaseRepository<AccountModel> {
         // remove private key if account has full access
         if (account.accessLevel === AccessLevels.Full) {
             await Vault.purge(account.publicKey);
+        }
+
+        // remove the rotation entropy of a key rotation account
+        if (account.publicKey) {
+            try {
+                await rotationSecrets.discard(account.publicKey);
+            } catch {
+                // removal goes on; the entry is checked again at the next start
+            }
         }
 
         // remove the secret numbers of a degen account that was not backed up. The entry is registered

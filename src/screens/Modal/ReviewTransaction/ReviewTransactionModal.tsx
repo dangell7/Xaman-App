@@ -154,7 +154,13 @@ class ReviewTransactionModal extends Component<Props, State> {
             // TODO: transaction!
             await transaction!
                 // TODO: source!
-                .sign(source!, payload.isMultiSign())
+                .sign(
+                    source!,
+                    payload.isMultiSign(),
+                    typeof payload.shouldSubmit === 'function' && !payload.shouldSubmit()
+                        ? { keyRotationRefusal: Localize.t('keyRotation.signOnlyRefused') }
+                        : undefined,
+                )
                 .then(this.submit)
                 .catch((error: Error) => {
                     this.signing = false;
